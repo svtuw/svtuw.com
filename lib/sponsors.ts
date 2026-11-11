@@ -57,8 +57,8 @@ export type Sponsor = {
  * Every logo in the source folder is represented here except tesla.png, which
  * is a zero-byte file with no image data in it at all and cannot be rendered
  * by anything. Files whose originals cannot take the CSS filter are converted
- * to white PNGs ahead of time (see `treatment`); the one logo that survives
- * neither route keeps its own colours rather than shipping broken.
+ * to white PNGs ahead of time (see `treatment`). No logo currently needs the
+ * "original" fallback; STF used it until it got a black-and-white copy.
  *
  * Names are taken from each logo's own wordmark, not from a company registry.
  * They are display names, not verified legal entity names.
@@ -104,6 +104,10 @@ export const sponsors: Sponsor[] = [
   // Corporate root serves Japanese; there is an English section but linking it
   // would be a deep link.
   { name: "Mitsuba", logo: "/sponsors/mitsuba.png", url: "https://www.mitsuba.co.jp", scale: 0.338 },
+  // 4.6:1 wordmark with heavy strokes: read large at 0.54 beside Altair, so 0.46.
+  // url left empty: "Relativity" is shared by several companies and the
+  // logo alone does not confirm which site is theirs. Fill it in to link it.
+  { name: "Relativity", logo: "/sponsors/relativity.png", url: "", scale: 0.46 },
   {
     name: "SendCutSend",
     logo: "/sponsors/sendcutsend-white.png",
@@ -111,9 +115,21 @@ export const sponsors: Sponsor[] = [
     scale: 0.42,
     treatment: "converted",
   },
+  // 7.4:1 lockup, wider than Mitsuba, so it is width-limited and gets the
+  // smallest correction on the wall. Two-colour original on transparent, so
+  // the filter flattens it to white like the rest.
+  {
+    name: "ServerStadium",
+    logo: "/sponsors/serverstadium.png",
+    url: "https://serverstadium.com",
+    scale: 0.31,
+  },
   // Transparent background, so it is not a white-block case — but the mark is
   // an outline with an opaque white interior, and the filter closes its
-  // counters into an unreadable blob. Verified by rendering both ways.
+  // counters into an unreadable blob. Verified by rendering both ways. So
+  // stf-bw.png is a pre-converted black-and-white copy of stf.png: the purple
+  // outline mapped to black by luminance, the white fill kept. On the night
+  // band the outline disappears and the white letterforms read like the rest.
   // Featured. The STF funds the team at a different level from the rest, so it
   // gets a bigger cell.
   //
@@ -130,10 +146,10 @@ export const sponsors: Sponsor[] = [
   // Tune by re-measuring, not by editing this number and hoping.
   {
     name: "Student Technology Fee",
-    logo: "/sponsors/stf.png",
+    logo: "/sponsors/stf-bw.png",
     url: "",
     scale: 0.654,
-    treatment: "original",
+    treatment: "converted",
     emphasis: 1.35,
   },
   {
