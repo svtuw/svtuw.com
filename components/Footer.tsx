@@ -77,10 +77,6 @@ export default function Footer() {
         <div className="mx-auto flex max-w-[90rem] flex-col justify-between gap-2 px-4 py-6 text-xs text-white/55 sm:flex-row sm:px-8 lg:px-12">
           <p>
             &copy; {new Date().getFullYear()} {TEAM_NAME}. All rights reserved.{" "}
-            {/* Typographic flourish that is really the link to the lab branch. */}
-            <a href={links.lab} {...external} aria-label="Lab" className="no-underline">
-              &#9733;
-            </a>
           </p>
           <p>A student organization at the {UNIVERSITY}.</p>
         </div>
