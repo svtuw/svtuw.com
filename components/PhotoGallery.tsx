@@ -5,8 +5,12 @@ import { useCallback, useId, useMemo, useRef, useState, useSyncExternalStore } f
 import GalleryLightbox from "./GalleryLightbox";
 import type { GalleryPhoto } from "@/lib/gallery";
 
-/** Shown before expanding: two full rows of four on desktop. */
-const COLLAPSED = 8;
+/**
+ * Photos are revealed in batches of 12: twelve fills whole rows at every
+ * column count the grid uses (2, 3 and 4), so the grid never ends ragged.
+ * Unrevealed photos are not rendered, so they cost nothing to download.
+ */
+const BATCH = 12;
 
 /** The hydration snapshot never changes, so there is nothing to subscribe to. */
 const subscribeNoop = () => () => {};
@@ -21,7 +25,7 @@ function shuffled<T>(items: T[]): T[] {
 }
 
 export default function PhotoGallery({ photos }: { photos: GalleryPhoto[] }) {
-  const [open, setOpen] = useState(false);
+  const [shown, setShown] = useState(BATCH);
   const [viewing, setViewing] = useState<number | null>(null);
   const gridId = useId();
 
@@ -80,22 +84,9 @@ export default function PhotoGallery({ photos }: { photos: GalleryPhoto[] }) {
     <div>
       <ul id={gridId} className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
         {order.map((photo, i) => {
-          const beyondFold = i >= COLLAPSED;
-          /* Collapsed shows 8 — two rows of four on desktop and four rows of
-             two on phone. At tablet three columns would leave 8 as a ragged
-             2-and-a-bit rows, so the last two are held back there, giving two
-             full rows of three instead. */
-          const tabletOnlyHidden = i >= 6 && i < COLLAPSED;
+          if (i >= shown) return null;
           return (
-            <li
-              key={photo.src}
-              className={[
-                !open && beyondFold ? "hidden" : "",
-                !open && tabletOnlyHidden ? "sm:max-lg:hidden" : "",
-              ]
-                .filter(Boolean)
-                .join(" ")}
-            >
+            <li key={photo.src}>
               <button
                 type="button"
                 ref={(el) => {
@@ -119,19 +110,22 @@ export default function PhotoGallery({ photos }: { photos: GalleryPhoto[] }) {
         })}
       </ul>
 
-      {photos.length > COLLAPSED && (
-        <div className="mt-8 text-center">
+      <div className="mt-8 flex flex-col items-center gap-3">
+        {/* Announces the new count to screen readers after each batch. */}
+        <p aria-live="polite" className="text-sm text-ink/60">
+          Showing {Math.min(shown, photos.length)} of {photos.length} photos
+        </p>
+        {shown < photos.length && (
           <button
             type="button"
-            onClick={() => setOpen((v) => !v)}
-            aria-expanded={open}
+            onClick={() => setShown((n) => Math.min(n + BATCH, photos.length))}
             aria-controls={gridId}
             className="ui-caps inline-flex min-h-12 cursor-pointer items-center border border-ink/25 px-6 text-[0.8125rem] text-ink transition-colors hover:border-ink hover:bg-ink hover:text-white"
           >
-            {open ? "Show fewer" : `Show all ${photos.length} photos`}
+            Load more photos
           </button>
-        </div>
-      )}
+        )}
+      </div>
 
       {viewing !== null && (
         <GalleryLightbox
