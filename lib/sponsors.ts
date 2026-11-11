@@ -88,14 +88,14 @@ export const sponsors: Sponsor[] = [
   {
     name: "Earthlight Villas",
     logo: "/sponsors/earthlight-villas-white.png",
-    url: "",
+    url: "https://earthlightvillas.com",
     scale: 0.62,
     treatment: "converted",
   },
   {
     name: "Electroimpact",
     logo: "/sponsors/electroimpact-white.png",
-    url: "",
+    url: "https://www.electroimpact.com",
     scale: 0.72,
     treatment: "converted",
   },
@@ -105,13 +105,12 @@ export const sponsors: Sponsor[] = [
   // would be a deep link.
   { name: "Mitsuba", logo: "/sponsors/mitsuba.png", url: "https://www.mitsuba.co.jp", scale: 0.338 },
   // 4.6:1 wordmark with heavy strokes: read large at 0.54 beside Altair, so 0.46.
-  // url left empty: "Relativity" is shared by several companies and the
-  // logo alone does not confirm which site is theirs. Fill it in to link it.
-  { name: "Relativity", logo: "/sponsors/relativity.png", url: "", scale: 0.46 },
+  // Relativity Space, the rocket company (confirmed by the team).
+  { name: "Relativity", logo: "/sponsors/relativity.png", url: "https://www.relativityspace.com", scale: 0.46 },
   {
     name: "SendCutSend",
     logo: "/sponsors/sendcutsend-white.png",
-    url: "",
+    url: "https://sendcutsend.com",
     scale: 0.42,
     treatment: "converted",
   },
@@ -147,7 +146,7 @@ export const sponsors: Sponsor[] = [
   {
     name: "Student Technology Fee",
     logo: "/sponsors/stf-bw.png",
-    url: "",
+    url: "https://techfee.uw.edu",
     scale: 0.654,
     treatment: "converted",
     emphasis: 1.35,
@@ -155,7 +154,7 @@ export const sponsors: Sponsor[] = [
   {
     name: "The Gill Corporation",
     logo: "/sponsors/gill-corporation-white.png",
-    url: "",
+    url: "https://www.thegillcorp.com",
     scale: 0.5,
     treatment: "converted",
   },
