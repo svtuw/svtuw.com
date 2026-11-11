@@ -24,7 +24,7 @@ export default function SpotlightCard({
       onFocus={() => setOpen(true)}
       onBlur={() => setOpen(false)}
       aria-expanded={open}
-      className="relative block w-full cursor-pointer text-left aspect-[4/5] overflow-hidden rounded-sm bg-ink"
+      className="relative block w-full cursor-pointer text-left aspect-[4/5] overflow-hidden bg-night"
     >
       <Image
         src={photo.src}
@@ -34,11 +34,11 @@ export default function SpotlightCard({
         className={`object-cover transition-transform duration-500 ${open ? "scale-105" : ""}`}
         style={{ objectPosition: photo.position }}
       />
-            <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/30 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-night/90 via-night/30 to-transparent" />
 
       <div className="absolute inset-x-0 bottom-0 px-4 py-4 sm:px-5 sm:py-5">
         <span aria-hidden="true" className={`mb-3 block h-0.5 bg-lilac transition-all duration-300 ${open ? "w-12" : "w-6"}`} />
-        <h3 className="display text-2xl sm:text-3xl text-white">
+        <h3 className="display text-xl sm:text-2xl text-white">
           {title}
         </h3>
         <p

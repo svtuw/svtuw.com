@@ -53,7 +53,7 @@ export const heroSlides: HeroSlide[] = [
  */
 export const sovClaim = {
   short: "#1 American SOV team",
-  long: "the top American team in the Single-Occupant Vehicle class",
+  long: "the #1 American team in the Single-Occupant Vehicle class",
 };
 
 export const statStrip = [
@@ -64,7 +64,7 @@ export const statStrip = [
 ];
 
 export const milestone =
-  "At the 2026 American Solar Challenge we were the top American team in the Single-Occupant Vehicle class, finishing 4th in the class and covering 1,749.4 official miles from Minneapolis to Amarillo. We were the only American SOV team to complete the entire base route.";
+  "At the 2026 American Solar Challenge we were the #1 American team in the Single-Occupant Vehicle class, finishing 4th in the class and covering 1,749.4 official miles from Minneapolis to Amarillo. We were the only American SOV team to complete the entire base route.";
 
 export type TimelineEntry = {
   year: string;
@@ -81,7 +81,7 @@ export const timeline: TimelineEntry[] = [
   {
     year: "2023",
     title: "Founded",
-    description: `${TEAM_NAME} starts, with few people willing to buy into an unproven dream.`,
+    description: "The team is founded at the University of Washington.",
   },
   {
     year: "2025",
@@ -91,35 +91,36 @@ export const timeline: TimelineEntry[] = [
   },
   {
     year: "2026",
-    title: "Sakura, and a country to cross",
+    title: "American Solar Challenge",
     description:
-      "Sakura, the team's first ground-up build, races the Formula Sun Grand Prix and then the American Solar Challenge, finishing as the top American team in the SOV class, and 4th overall in it.",
+      "Sakura, the first car the team designed from the ground up, races the Formula Sun Grand Prix and then the American Solar Challenge, finishing as the top American team in the SOV class and 4th overall.",
   },
 ];
 
 /**
- * Verbatim from team leadership. Do not paraphrase, trim or re-order these —
- * they are the team's own words about its own reasons for existing.
+ * The team's own account of why it exists. Originally leadership's words;
+ * reworked with leadership's approval for the redesign (2026-11). Change only
+ * with their sign-off.
  */
 export const about = {
-  mission: `${TEAM_NAME} exists because we believe students grow most when working alongside others toward something bigger than themselves. That belief takes shape through the demanding work of designing, building, testing, and preparing a solar car to race against teams from around the world. Along the way, members discover what it means to lead, to trust teammates, and to push through hard problems together, lessons that shape who they become long after graduation. Every race is a reminder that the work matters, that sustainable transportation is worth fighting for, and that real change starts when people commit to building something together.`,
+  mission: `${TEAM_NAME} exists to design and race the most efficient solar car we can, and to develop exceptional engineers along the way. Students own every system on the car, from the custom battery management system to the composite chassis, and see their work tested over hundreds of miles of public road. Each season, we aim for a faster car and stronger engineers.`,
 
   /**
    * Two paragraphs, so this is an array and the renderer maps it.
    *
-   * Leads with what a student gets out of building the car. The previous copy
-   * led with solar cars reaching commercial roads, which is an argument about
-   * the technology rather than about the education.
+   * The case for solar, framed as efficiency and how the team performs.
+   * Deliberately generic: no figures tied to one car, so it stays true when
+   * the next car replaces Sakura.
    */
   whySolar: [
-    "Solar is the hardest version of the problem. A car that makes its own power has no margin for a lazy design decision, so every choice a student makes here gets tested against physics and then against a thousand miles of highway.",
-    "That is the point. Students on this team design real parts, machine them, wire them, and then watch them either hold up or fail in front of everyone. Few places in an undergraduate education give you a deadline that a competition sets and a result you cannot argue with. The sun is what makes the problem honest.",
+    "A solar car runs on a fixed budget: whatever sunlight lands on its panels. No team gets more of it than any other. What separates the field is how much each team can do with it, and that comes down to efficiency: how cleanly the car moves through the air, how little it weighs, and how little energy it loses between the sun and the road.",
+    "That is the problem we work on, car after car. Every design decision gets tested against physics and then against hundreds of miles of open road, and the results are public. We measure ourselves by how we perform when it counts, and we keep finding more efficiency to make the next car faster and go further on the same sunlight.",
   ],
 
-  whatMakesUsDifferent: `Founded just three years ago, few people were willing to buy into an unproven dream. ${TEAM_NAME} built its first car in an eleven month design cycle, less than half the typical two years most teams take. That team earned Rookie of the Year, then followed it up the next year by placing as the top American team in their first cross-country endurance race. When the car needed a trailer to haul it cross-country, or funding fell short, the community stepped up every time, and that community is the real strength behind everywhere this team has gone.`,
+  whatMakesUsDifferent: `${TEAM_NAME} was founded in 2023, when few people were willing to back an unproven idea. It took its first car, Sockeye, from the start of design to the starting line in eleven months, less than half the two years most teams take, and earned Rookie of the Year. The following year, in its first cross-country endurance race, it finished as ${sovClaim.long}. When the car needed a trailer to cross the country, or funding fell short, our community stepped up every time. That support is the real strength behind everything this team has achieved.`,
 
   whereWeAreHeaded:
-    "Looking ahead, we hope to build a lasting legacy, a foundation strong enough to give generations of students after us the same hands-on experiences and learning opportunities that shaped us. As we grow, learn, and sharpen our craft, our sights are set on preparing to race at the Bridgestone World Solar Challenge in Australia, the most demanding solar race. Until then, we will continue to master the American Solar Challenge and the Formula Sun Grand Prix, treating every competition as a chance to push our engineering further, develop stronger engineers, and lay the groundwork for the team that shows up in Australia.",
+    "Every season, we aim to build a faster, more efficient car than the last, and to send stronger engineers out into industry. Our long-term goal is the Bridgestone World Solar Challenge in Australia, the most demanding solar race. Until then, we will keep competing at the American Solar Challenge and the Formula Sun Grand Prix, using each race to push our engineering further and to build the team that will one day race in Australia.",
 };
 
 export type SubTeamProject = { name: string; description: string };
@@ -152,22 +153,22 @@ export const subTeams: SubTeam[] = [
       {
         name: "Aeroshell",
         description:
-          "Due to the nature of being a solar-powered car, efficiency is a top priority, and with that comes aerodynamics. The aeroshell is the outer surface and body of the car that is designed to package the car to be as aerodynamic as possible. Designing this part will require CFD optimization, surface modeling, and possibly composites work.",
+          "Aerodynamics drives a solar car's efficiency. The aeroshell is the car's outer body, shaped to package everything inside with as little drag as possible. The work covers CFD optimization, surface modeling and composites.",
       },
       {
         name: "Chassis",
         description:
-          "The chassis is the backbone of the car. In the past, we have built our chassis out of carbon fiber sandwich panels, and we have been looking into doing more complex carbon fiber layups and such. This project will dive deep into composites, working on creating hardpoints, molds, fiberglass, and more.",
+          "The chassis is the backbone of the car. Ours has been built from carbon-fiber sandwich panels, and we are moving toward more complex carbon layups. The project goes deep into carbon-fiber composites: hardpoints, molds and layup.",
       },
       {
         name: "Front/Rear Suspension",
         description:
-          "The suspension of the car requires lots of design work, thinking about how the car will handle and drive. Lots of CAD work will be required in creating suspension geometry, simulating loads and failures in FEA, creating engineering drawings for manufacturing, and more.",
+          "Suspension design decides how the car handles and drives. The work covers suspension geometry in CAD, load and failure simulation in FEA, and engineering drawings for manufacturing.",
       },
       {
         name: "Array Hinge",
         description:
-          "The array hinge allows access to the inside of the car, as well as tilting the solar array toward the sun when charging the car. This project is a fun geometry problem, as you need to create a four-point hinge and linkages to lift and tilt the array.",
+          "The array hinge opens the car for access and lets the team tilt the solar array toward the sun while charging. Designing its four-point hinge and linkages is a demanding geometry problem.",
       },
       {
         name: "Topshell and Canopy",
@@ -182,21 +183,21 @@ export const subTeams: SubTeam[] = [
       {
         name: "Electrical Integration",
         description:
-          "The car is just a fancy statue without electronics. Electrical integration will work hand in hand with the electrical team and other mechanical subsystems to create enclosures, mounting brackets, wiring routing, and more.",
+          "Electrical integration is the car's nervous system. Working with the electrical team and other mechanical subsystems, it designs the enclosures, mounting brackets and wiring routes that connect the electronics to the rest of the car.",
       },
       {
         name: "Battery Enclosure",
         description:
-          "The battery enclosure is a box that encloses the battery pack, battery management system, and battery cooling system while fitting and mounting into the car in a very specific way. This team will work closely with the electrical team to make sure that the battery is properly fitted, protected, and can function properly in the car.",
+          "The battery enclosure houses the battery pack, battery management system and cooling, and has to mount into the car in a very specific way. It is also one of the most safety-critical structures on the car. The team works closely with the electrical team to keep the battery fitted, protected and working properly.",
       },
       {
         name: "Accessory Tools and Integration",
         description:
-          "The car cannot function without a team and tools around it. Things like wheel-changing equipment, custom car jacks, and space/trailer upgrades such as making shelves and tables, along with much more, will be required to make the team run smoothly.",
+          "A race team needs tools around the car: wheel-changing equipment, custom car jacks, and trailer upgrades such as shelving and work surfaces. This project builds them.",
       },
     ],
     closing:
-      "We are looking for dedicated students who are excited and eager to learn and excited to work with a collaborative team.",
+      "We are looking for dedicated students who are eager to learn and want to work as part of a team.",
   },
   {
     name: "Electrical",
@@ -224,7 +225,7 @@ export const subTeams: SubTeam[] = [
       {
         name: "Array",
         description:
-          "The photovoltaic cell array is the heart of the solar car. This team will design, build, encapsulate, and optimize a state-of-the-art solar cell array to power the car.",
+          "The photovoltaic array is the heart of the solar car. This team designs, builds, encapsulates and optimizes the array that powers it.",
       },
       {
         name: "Software/Firmware",
@@ -257,19 +258,19 @@ export const spotlightCards: SpotlightCard[] = [
   {
     title: "Leadership",
     description:
-      "Students run the team: leads own real deadlines and real people, from the shop floor to the sponsor pitch.",
+      "Students run the team, and every lead is responsible for real deadlines and a real team.",
     photo: "soloWalkTrack",
   },
   {
     title: "Hands-On Engineering",
     description:
-      "Every system on this car is designed by students, and most of it is built by them too.",
+      "Students take every system on the car through design, build and testing, then see it proven in competition.",
     photo: "wiringCloseup",
   },
   {
-    title: "Where People Go Next",
+    title: "Careers",
     description:
-      "Alumni have gone on to Blue Origin, SpaceX, Boeing, Tesla, Hendrick Motorsports, Archer and Alaska Airlines.",
+      "Alumni now work at Blue Origin, SpaceX, Boeing, Tesla, Hendrick Motorsports, Archer and Alaska Airlines.",
     photo: "pitSponsorTent",
   },
   {
@@ -292,7 +293,7 @@ export const joining = {
   hours:
     "At least 20 hours a week, and more during build crunch and race week.",
   experience:
-    "None required. If you come in with no experience, stick with it, and are proactive about learning, you can learn everything you need here.",
+    "None. If you stick with it and take the initiative to learn, you can pick up everything you need here.",
   firstQuarter:
     "A crash course across the whole program, from mechanical to electrical to strategy to race operations.",
 };
@@ -342,7 +343,7 @@ export const cars = {
     result: `${sovClaim.short} · 4th in SOV class · 2026 American Solar Challenge`,
     /** Why the name, and why the car exists in the shape it does. */
     description:
-      "Sakura is named for the cherry blossoms at UW, and it is the first car this team has built from the ground up. A rule change lifting the allowed solar array area from 4 m² to 6 m² forced a full redesign, and the answer was a three-wheeled bullet body carrying 386 cells over a carbon sandwich chassis. It was powered on for the first time the day before it was trailered to the Formula Sun Grand Prix, then drove more than 2,500 miles across two competitions without a single major failure.",
+      "Sakura is named for the cherry blossoms on the UW campus. A rule change that raised the allowed solar array area from 4 m² to 6 m² meant starting from a blank sheet, and the result was a three-wheeled, bullet-shaped body carrying 386 cells over a carbon-fiber sandwich chassis. Across the Formula Sun Grand Prix and the American Solar Challenge, it drove more than 2,500 miles without a major failure.",
   },
   sockeye: {
     name: "Sockeye",
@@ -366,13 +367,13 @@ export const carSpecs: SpecCallout[] = [
     label: "Solar Array",
     value: "386 cells",
     detail:
-      "386 Maxeon cells across 6 m², assembled by students, peaking at 1,540 W. The array tilts to chase a low sun.",
+      "386 Maxeon cells across 6 m², assembled by students, peaking at 1,540 W. The array tilts so the team can angle it toward the sun while the car charges.",
   },
   {
     label: "Battery",
     value: "5.25 kWh",
     detail:
-      "A lithium-ion pack of about 50 lb. Enough to power an average toaster for about 5 hours.",
+      "A lithium-ion pack of about 50 lb, built from Samsung 45T cells.",
   },
   {
     label: "Motor",
@@ -389,7 +390,7 @@ export const carSpecs: SpecCallout[] = [
   {
     label: "Weight",
     value: "460 lb",
-    detail: "Without a driver. 636 lb with driver and ballast aboard.",
+    detail: "Total vehicle mass, without a driver.",
   },
 ];
 
@@ -433,7 +434,7 @@ export const sakuraSpecs: SpecGroup[] = [
     group: "Aerodynamics & Body",
     rows: [
       { label: "Wheels", value: "3" },
-      { label: "Body", value: "Bullet shape, multiple CFD iterations" },
+      { label: "Body", value: "Carbon bullet aeroshell" },
       { label: "Chassis", value: "Carbon sandwich panel" },
       { label: "Safety structure", value: "Steel roll cage" },
     ],
@@ -441,12 +442,10 @@ export const sakuraSpecs: SpecGroup[] = [
   {
     group: "Mass & Dimensions",
     rows: [
-      { label: "Mass, no driver", value: "460 lb" },
-      { label: "Mass, driver + ballast", value: "636 lb" },
+      { label: "Mass", value: "460 lb" },
       { label: "Length", value: "5.7 m" },
       { label: "Width", value: "1.5 m" },
       { label: "Height", value: "0.9 m" },
-      { label: "Ground clearance", value: "3 in" },
     ],
   },
   {
@@ -473,15 +472,15 @@ export const sakuraSpecs: SpecGroup[] = [
 /** How the car gets made, including what the team does not make itself. */
 export const build = {
   timeline:
-    "Design starts in October and freezes in December. A rolling chassis is standing by February, then a long wait on parts through June, and the whole car goes together in roughly a month.",
+    "Design starts in October and freezes in December. The rolling chassis is complete by February, parts arrive through June, and final assembly takes about a month.",
   hours: "7,000",
   cost: "$120,000",
   costNote:
     "The largest line items are the aeroshell, the solar array and the battery cells.",
   /** The unqualified "everything in house" claim was never true. This replaces it. */
   headline:
-    "Every system on this car is designed by students, and most of it is built by them too.",
-  software: ["SolidWorks", "KiCad", "Saturn PCB"],
+    "Every system, designed by students.",
+  software: ["SolidWorks", "KiCad", "Saturn PCB", "Kenesto"],
   facilities: ["UW Mechanical Shop", "UW composites shop"],
   boards:
     "Every circuit board on the car is student-designed: high-voltage power distribution, telemetry, driver interface, drivetrain control, lights and the steering wheel.",
@@ -489,6 +488,8 @@ export const build = {
 
 export type StageResult = {
   stage: string;
+  /** Where the stage finished: a stage point, or Amarillo for the last. */
+  end: string;
   place?: string;
   miles: string;
   note?: string;
@@ -511,18 +512,18 @@ export const season2026 = {
   completedBaseRoute: true,
   /** The strongest single line available, and fully verified. */
   onlyAmerican:
-    "We were the only American SOV team to complete the entire base route. Every other American SOV team trailered to a checkpoint.",
+    "We were the top American team in the SOV class and finished 4th overall. We were also the only American SOV team to finish the race; every other one trailered to a checkpoint.",
   ahead: ["KU Leuven, Belgium", "TU Delft, Netherlands", "ÉTS Montréal, Canada"],
   stages: [
-    { stage: "Stage 1", place: "4th", miles: "787.1 miles", note: "Zero deductions" },
-    { stage: "Stage 2", place: "4th", miles: "411.3 miles" },
-    { stage: "Stage 3", place: "5th", miles: "400.4 miles" },
-    { stage: "Stage 4", miles: "150.6 miles", note: "41.5 mph average" },
+    { stage: "Stage 1", place: "4th", miles: "787.1 miles", note: "Zero deductions", end: "Edwardsville, IL" },
+    { stage: "Stage 2", place: "4th", miles: "411.3 miles", end: "Carthage, MO" },
+    { stage: "Stage 3", place: "5th", miles: "400.4 miles", end: "Elk City, OK" },
+    { stage: "Stage 4", miles: "150.6 miles", note: "41.5 mph average", end: "Amarillo, TX" },
   ] satisfies StageResult[],
   field:
     "29 SOV teams entered. 25 made it onto the track, 13 qualified for the American Solar Challenge, and 4 completed the whole race.",
   qualifier:
-    "At the 2026 Formula Sun Grand Prix qualifier we placed 4th in the SOV class over 271 laps, with a fastest lap of 3:44 on a 3.1 mile track.",
+    "At the 2026 Formula Sun Grand Prix qualifier we placed 4th in the SOV class over 271 laps, with a fastest lap of 3:44 on a 3.1-mile track.",
   // TODO: exact wording of the Spirit of the Event award and the design award
   // must be pulled from the ASC website before either is published. No
   // approximate award title goes on this site.
@@ -530,13 +531,9 @@ export const season2026 = {
 
 /** The scrutineering story, told as leadership tells it. */
 export const raceStory = {
-  crisis: {
-    title: "Five minutes to spare",
-    body: "The electrical team had been fighting problems with the battery management system, where the isolated amplifiers used for current sensing were failing at random. Everything had been repaired and the car reached BMS scrutineering the day before the race. During testing, all of the amplifiers failed at once.\n\nA competing team gave them a spare hall effect sensor. The electrical team piled into a truck with the battery, drove back to camp, jerry-rigged the hall effect sensor into the BMS, and recalibrated the system. The modified system went back to scrutineering and passed. The car went straight to dynamics testing and cleared U-turn, figure eight, slalom, and brake testing without a hitch. They finished with about five minutes to spare, the last team to qualify before the race began.",
-  },
   reliability: {
     title: "Then it just kept going",
-    body: "The car was powered on for the first time the day before it was trailered to the Formula Sun Grand Prix. It then drove over 2,500 miles across FSGP and ASC combined and completed both competitions without a single major failure.",
+    body: "Sakura drove over 2,500 miles across the Formula Sun Grand Prix and the American Solar Challenge combined, and completed both competitions without a single major failure.",
   },
 };
 
@@ -585,11 +582,33 @@ export const bigNumbers: { group: string; items: BigNumber[] }[] = [
   },
 ];
 
-export const race = {
-  americanSolarChallenge:
-    "The American Solar Challenge is a cross-country, rally-style endurance race for solar cars. The 2026 route ran from the University of Minnesota in Minneapolis, down the Great River Road and Historic Route 66, to Amarillo, Texas. 2026 is Route 66's 100th birthday and the race was an official Centennial project.",
-  formulaSunGrandPrix:
-    "The American Solar Challenge is preceded by the Formula Sun Grand Prix, a multi-day closed-track qualifier. A team has to get through it to start the cross-country race at all.",
+/**
+ * How a season works, as three gates. Counts are the 2026 Single-Occupant
+ * Vehicle field: 29 entered, 25 reached the track, 13 qualified, 4 finished.
+ */
+export const raceFormat = {
+  lede: "Solar car racing tests efficiency and reliability as much as speed. Every team has to clear three stages, and most of the field drops out along the way.",
+  entered: "29",
+  steps: [
+    {
+      title: "Pass tech",
+      count: "25",
+      countLabel: "of 29 teams reached the track",
+      body: "Before any racing, judges inspect every car in a process called scrutineering. They check it against the regulations, confirm it is roadworthy, and run dynamic tests of braking and handling.",
+    },
+    {
+      title: "Qualify on the track",
+      count: "13",
+      countLabel: "qualified for the cross-country race",
+      body: "The Formula Sun Grand Prix is a multi-day race on a closed circuit. Only teams that qualify there may start the American Solar Challenge.",
+    },
+    {
+      title: "Finish the race",
+      count: "4",
+      countLabel: "completed the full race",
+      body: "The American Solar Challenge runs in daily stages over more than 1,500 miles of public road. In 2026 it ran from Minneapolis to Amarillo along the Great River Road and Historic Route 66, as an official Route 66 Centennial project.",
+    },
+  ],
 };
 
 /**
@@ -604,7 +623,7 @@ export const race = {
  */
 export const sponsors = {
   whyPartner:
-    "Your logo travels the length of the country on a car built by the students you want to hire. In 2026 that was 1,749.4 official race miles from Minneapolis to Amarillo, finishing as the top American team in the SOV class.",
+    "Partner logos go on the car itself. In 2026 that car covered 1,749.4 official race miles on public roads from Minneapolis to Amarillo and finished as the top American entry in the Single-Occupant Vehicle class.",
   /**
    * What partnering includes. Deliberately NOT attached to dollar tiers: the
    * tier structure is not finalized, so these read as what every partner gets.
@@ -621,9 +640,9 @@ export const sponsors = {
     "A feature post on our Instagram",
   ],
   needMost:
-    "What helps most right now is straightforward: money, and donated materials.",
+    "Funding and donated materials help most right now.",
   bestStory:
-    "The single most impactful contribution to date was a donation of composite sandwich panels for the chassis, the structure the entire car is built around.",
+    "Donated materials go straight into the car. Our most valuable gift so far was a set of composite sandwich panels for the chassis, the structure the whole car is built around.",
 };
 
 export const contact = {
@@ -637,5 +656,5 @@ export const contact = {
    * data) is blocked on this.
    */
   location: "MEB Annex, University of Washington",
-  eventLine: "Want the car at your event? Reach out below.",
+  eventLine: "To request the car at your event, email us.",
 };

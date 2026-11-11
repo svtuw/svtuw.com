@@ -24,7 +24,7 @@ export default function SubTeamPanels({ teams }: { teams: SubTeam[] }) {
   );
 
   return (
-    <div className="space-y-4">
+    <div className="border-t-2 border-ink">
       {teams.map((team) => {
         const expandable = !!team.projects?.length;
         const isOpen = openId === team.name;
@@ -34,29 +34,29 @@ export default function SubTeamPanels({ teams }: { teams: SubTeam[] }) {
           return (
             <div
               key={team.name}
-              className="rounded-sm border border-line bg-surface p-6"
+              className="border-b border-line py-7"
             >
-              <h3 className="display text-3xl text-ink">
+              <h3 className="display text-[clamp(1.75rem,3vw,2.5rem)]">
                 {team.name}
               </h3>
-              {team.description && <p className="mt-2 text-ink/70">{team.description}</p>}
+              {team.description && <p className="mt-3 text-lg text-ink/70">{team.description}</p>}
             </div>
           );
         }
 
         return (
-          <div key={team.name} className={`overflow-hidden rounded-sm border bg-surface transition-colors ${isOpen ? "border-purple" : "border-line"}`}>
+          <div key={team.name} className="border-b border-line">
             <h3>
               <button
                 type="button"
                 onClick={() => toggle(team.name)}
                 aria-expanded={isOpen}
                 aria-controls={panelId}
-                className="flex w-full cursor-pointer items-center justify-between gap-4 p-6 text-left transition-colors hover:bg-mist"
+                className="group flex w-full cursor-pointer items-center justify-between gap-4 py-7 text-left"
               >
                 <span>
-                  <span className="display block text-3xl text-ink">{team.name}</span>
-                  <span className="eyebrow mt-1 block text-ink/65">
+                  <span className="display block text-[clamp(1.75rem,3vw,2.5rem)] transition-colors group-hover:text-purple">{team.name}</span>
+                  <span className="label mt-2 block text-ink/60">
                     {team.projects?.length} projects
                   </span>
                 </span>
@@ -64,11 +64,11 @@ export default function SubTeamPanels({ teams }: { teams: SubTeam[] }) {
                     one object changing state. */}
                 <span
                   aria-hidden="true"
-                  className={`grid h-10 w-10 shrink-0 place-items-center rounded-full border border-line text-2xl leading-none text-purple transition-transform duration-300 ${
+                  className={`grid h-11 w-11 shrink-0 place-items-center border border-ink/20 text-purple transition-transform duration-300 ${
                     isOpen ? "rotate-45" : ""
                   }`}
                 >
-                  +
+                  <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2"><path d="M10 3v14M3 10h14" /></svg>
                 </span>
               </button>
             </h3>
@@ -89,20 +89,20 @@ export default function SubTeamPanels({ teams }: { teams: SubTeam[] }) {
               style={{ gridTemplateRows: isOpen ? "1fr" : "0fr" }}
             >
               <div className="min-h-0 overflow-hidden">
-                <div className="grid gap-x-10 gap-y-6 border-t border-line px-6 py-6 md:grid-cols-2">
+                <div className="grid gap-x-12 gap-y-7 pb-10 pt-2 md:grid-cols-2">
                   {team.projects?.map((project) => (
                     <div key={project.name}>
-                      <h4 className="display text-xl text-purple">
+                      <h4 className="text-lg font-bold text-purple">
                         {project.name}
                       </h4>
-                      <p className="mt-1 text-[0.95rem] leading-relaxed text-ink/75">
+                      <p className="mt-1 text-base leading-relaxed text-ink/75">
                         {project.description}
                       </p>
                     </div>
                   ))}
 
                   {team.closing && (
-                    <p className="border-t border-line pt-5 text-ink/80 md:col-span-2">
+                    <p className="border-t border-line pt-6 text-ink/80 md:col-span-2">
                       {team.closing}
                     </p>
                   )}

@@ -1,231 +1,264 @@
 import Image from "next/image";
-import Link from "next/link";
 import Hero from "@/components/Hero";
-import StatStrip from "@/components/StatStrip";
 import SeasonRoute from "@/components/SeasonRoute";
 import SponsorWall from "@/components/SponsorWall";
+import CountUp from "@/components/CountUp";
 import Reveal from "@/components/ScrollReveal";
-import { Arrow, ButtonLink, Eyebrow, SectionHeading } from "@/components/ui";
-import {
-  about,
-  carSpecs,
-  cars,
-  milestone,
-  season2026,
-  statStrip,
-} from "@/lib/data";
-import { photos } from "@/lib/photos";
-import { APPLY_PATH, links } from "@/lib/site";
-
-const PATHS = [
-  {
-    eyebrow: "Students",
-    title: "Join the team",
-    body: "No experience required. Mechanical, Electrical and Business are all taking applications.",
-    href: APPLY_PATH,
-    cta: "Apply",
-    photo: photos.pitCrewThree,
-  },
-  {
-    eyebrow: "Companies",
-    title: "Sponsor the car",
-    body: "Your logo travels the length of the country on a car built by the students you want to hire.",
-    href: "/sponsors",
-    cta: "Partner with us",
-    photo: photos.pitSponsorTent,
-  },
-  {
-    eyebrow: "Everyone",
-    title: "Donate",
-    body: "What helps most right now is straightforward: money, and donated materials.",
-    href: links.donate,
-    cta: "Give",
-    photo: photos.wiringCloseup,
-  },
-];
+import { ArrowLink, ButtonLink, Container, SectionHeading } from "@/components/ui";
+import { carSpecs, cars, season2026 } from "@/lib/data";
+import { photos, sockeyeHero } from "@/lib/photos";
+import { APPLY_PATH, TEAM_NAME, links } from "@/lib/site";
 
 export default function Home() {
   return (
     <>
       <Hero />
-      <StatStrip items={statStrip} />
 
-      {/* ── Who we are ──────────────────────────────────────────────────── */}
-      <section className="bg-paper py-20 sm:py-28 lg:py-32">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-8 lg:grid-cols-12 lg:gap-16">
-          <Reveal className="lg:col-span-7">
-            <SectionHeading
-              eyebrow="Who we are"
-              title="We build a car to race across the country."
-            />
-            <p className="mt-6 max-w-[62ch] text-lg leading-relaxed text-ink/75">
-              {about.mission}
-            </p>
-            <Link
-              href="/about"
-              className="group mt-8 inline-flex min-h-11 items-center gap-2 font-display text-xl font-semibold uppercase tracking-wide text-purple"
-            >
-              <span className="underline decoration-2 decoration-purple/40 underline-offset-[6px]">
-                Our story
-              </span>
-              <Arrow className="transition-transform group-hover:translate-x-1" />
-            </Link>
-          </Reveal>
-          <Reveal direction="right" className="lg:col-span-5">
-            <div className="relative aspect-[4/5] overflow-hidden">
-              <Image
-                src={photos.onCampusGrass.src}
-                alt={photos.onCampusGrass.alt}
-                fill
-                sizes="(min-width: 1024px) 40vw, 100vw"
-                className="object-cover"
-                style={{ objectPosition: photos.onCampusGrass.position }}
+      {/* ── The 2026 result ─────────────────────────────────────────────── */}
+      <section className="bg-white py-24 sm:py-32">
+        <Container>
+          <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
+            <Reveal className="lg:col-span-7">
+              <SectionHeading
+                title="The only American team in our class to finish the race."
+                lede="We finished 4th in the Single-Occupant Vehicle class, behind teams from Belgium, the Netherlands and Canada, and covered 1,749.4 official miles from Minneapolis to Amarillo. Every other American team in the class trailered to a checkpoint."
               />
-                          </div>
-          </Reveal>
-        </div>
-      </section>
+              <ButtonLink href="/about#the-race" variant="secondary" className="mt-8">
+                About the race
+              </ButtonLink>
+            </Reveal>
 
-      {/* ── The 2026 season ─────────────────────────────────────────────── */}
-      <section className="bg-mist py-20 sm:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-8">
-          <Reveal>
-            <SectionHeading
-              eyebrow={season2026.event}
-              title={
-                <>
-                  <span className="text-purple">#1 American SOV team.</span>{" "}
-                  4th in the class overall.
-                </>
-              }
-              lede={milestone}
-            />
-          </Reveal>
-          <Reveal className="mt-14">
+            {/* The SOV classification, our row marked. */}
+            <Reveal className="lg:col-span-5 lg:pt-3">
+              <table className="w-full border-collapse text-left">
+                <caption className="label mb-4 text-left text-ink/60">
+                  Final SOV classification, top four
+                </caption>
+                <tbody className="border-t-2 border-ink">
+                  {season2026.ahead.map((team, i) => (
+                    <tr key={team} className="border-b border-line">
+                      <td className="display w-14 py-4 text-2xl tabular-nums text-ink/40">{i + 1}</td>
+                      <td className="py-4 text-lg text-ink/75">{team}</td>
+                    </tr>
+                  ))}
+                  <tr className="border-b-2 border-ink bg-snow">
+                    <td className="display w-14 py-5 pl-3 text-2xl tabular-nums text-purple">4</td>
+                    <td className="py-5 pr-3">
+                      <span className="block text-lg font-semibold text-ink">{TEAM_NAME}, USA</span>
+                      <span className="block text-sm text-ink/65">Car #{cars.sakura.number} · 1,749.4 mi · full base route</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </Reveal>
+          </div>
+
+          <Reveal className="mt-20">
             <SeasonRoute />
           </Reveal>
-          <Reveal className="mt-12">
-            <p className="border-l-4 border-purple bg-surface px-5 py-5 sm:px-7 text-lg sm:text-xl font-medium leading-snug text-ink max-w-4xl">
-              {season2026.onlyAmerican}
-            </p>
-          </Reveal>
-        </div>
+        </Container>
       </section>
 
       {/* ── Meet Sakura ─────────────────────────────────────────────────── */}
-      <section className="relative overflow-hidden bg-charcoal text-white">
-        <div className="grid lg:grid-cols-2">
-          <div className="relative aspect-[4/3] lg:aspect-auto lg:min-h-[640px]">
+      <section className="on-night bg-night text-white">
+        <div className="relative isolate min-h-[min(88svh,860px)] overflow-hidden">
+          {/* The frame runs past the left edge so the car sits left of centre:
+              object-position can't move a photo that already fills the width. */}
+          <div className="absolute inset-y-0 left-0 right-0 -z-20 lg:-left-[8%]">
             <Image
               src={photos.headOnCockpit.src}
               alt={photos.headOnCockpit.alt}
               fill
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              className="object-cover"
-              style={{ objectPosition: photos.headOnCockpit.position }}
+              sizes="118vw"
+              // Phones crop narrow, so the car needs its own anchor there.
+              className="object-cover object-[56%_47%] lg:object-[54%_47%]"
             />
           </div>
-          <div className="grid-lines-dark px-4 py-16 sm:px-8 sm:py-20 lg:px-16 lg:py-24">
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgb(11_11_14/1)_0%,rgb(11_11_14/0.6)_30%,rgb(11_11_14/0)_60%)]"
+          />
+          <Container className="flex min-h-[min(88svh,860px)] flex-col justify-end pb-14 pt-32 sm:pb-20">
             <Reveal>
-              <Eyebrow tone="dark">The 2026 car · #{cars.sakura.number}</Eyebrow>
-              <h2 className="display mt-4 text-7xl sm:text-8xl lg:text-9xl">
+              <h2 className="display text-[clamp(3.25rem,13vw,11rem)] leading-[0.82]">
                 {cars.sakura.name}
               </h2>
-              <p className="mt-6 max-w-[56ch] text-lg leading-relaxed text-white/75">
-                Named for the cherry blossoms at UW, and the first car this team
-                has built from the ground up.
-              </p>
             </Reveal>
-            <Reveal>
-              <dl className="mt-10 grid grid-cols-2 gap-px bg-white/10">
-                {carSpecs.slice(0, 4).map((s) => (
-                  <div key={s.label} className="bg-charcoal px-4 py-5 sm:px-5">
-                    <dt className="eyebrow text-white/60">{s.label}</dt>
-                    <dd className="display mt-2 text-4xl sm:text-5xl tabular-nums text-lilac">
-                      {s.value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-              <ButtonLink href="/cars" variant="on-dark" className="mt-10">
-                Full specifications
-              </ButtonLink>
-            </Reveal>
-          </div>
+          </Container>
         </div>
+
+        <Container>
+          <Reveal className="grid gap-6 border-t border-white/15 py-10 lg:grid-cols-12 lg:items-end">
+            <p className="max-w-[56ch] text-lg leading-relaxed text-white/80 lg:col-span-8">
+              {cars.sakura.name}, car #{cars.sakura.number}, is our 2026 car and the first we
+              designed from the ground up. It is named for the cherry blossoms on the UW campus.
+            </p>
+            <ArrowLink href="/cars" tone="dark" className="lg:col-span-4 lg:justify-self-end">
+              Full specifications
+            </ArrowLink>
+          </Reveal>
+          <dl className="grid grid-cols-2 border-t border-white/15 lg:grid-cols-4">
+            {carSpecs.slice(0, 4).map((s, i) => (
+              <div
+                key={s.label}
+                className={`flex flex-col-reverse justify-end gap-2 py-8 sm:py-10 ${
+                  i % 2 === 1 ? "border-l border-white/15 pl-4 sm:pl-8" : "pr-4"
+                } ${i >= 2 ? "border-t border-white/15 lg:border-t-0" : ""} ${
+                  i === 2 ? "lg:border-l lg:pl-8" : ""
+                } ${i === 3 ? "lg:pl-8" : ""}`}
+              >
+                <dt className="label text-white/55">{s.label}</dt>
+                <dd className="display whitespace-nowrap tabular-nums text-[clamp(1.625rem,3vw,2.75rem)] leading-none">
+                  <CountUp value={s.value} />
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </Container>
+        <div className="h-16 sm:h-24" />
       </section>
 
-      {/* ── Get involved ────────────────────────────────────────────────── */}
-      <section className="bg-mist py-20 sm:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-8">
-          <Reveal>
-            <SectionHeading eyebrow="Get involved" title="Help us cross the finish line." />
-          </Reveal>
-          <div className="mt-12 grid gap-5 md:grid-cols-3">
-            {PATHS.map((p, i) => {
-              const ext = p.href.startsWith("http");
-              const Card = (
+      {/* ── Who we are ──────────────────────────────────────────────────── */}
+      <section className="bg-white py-24 sm:py-32">
+        <Container className="grid items-center gap-14 lg:grid-cols-12 lg:gap-20">
+          <Reveal className="lg:col-span-6">
+            <SectionHeading
+              size="md"
+              title={
                 <>
-                  <div className="relative aspect-[16/10] overflow-hidden">
-                    <Image
-                      src={p.photo.src}
-                      alt=""
-                      fill
-                      sizes="(min-width: 768px) 33vw, 100vw"
-                      className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-                      style={{ objectPosition: p.photo.position }}
-                    />
-                  </div>
-                  <div className="flex flex-1 flex-col p-6 sm:p-7">
-                    <p className="eyebrow text-purple">{p.eyebrow}</p>
-                    <h3 className="display mt-2 text-4xl text-ink">{p.title}</h3>
-                    <p className="mt-3 flex-1 leading-relaxed text-ink/70">{p.body}</p>
-                    <span className="mt-6 inline-flex items-center gap-2 font-display text-lg font-semibold uppercase tracking-wide text-purple">
-                      {p.cta}
-                      <Arrow className="transition-transform group-hover:translate-x-1" />
-                    </span>
-                  </div>
+                  <span className="block">Rookie of the Year in 2025.</span>
+                  <span className="mt-2 block">Top American SOV team in 2026.</span>
                 </>
-              );
-              const cls =
-                "group flex h-full flex-col overflow-hidden rounded-sm bg-surface shadow-[0_1px_0_rgb(28_21_38/0.06)] ring-1 ring-ink/5 transition-shadow duration-300 hover:shadow-[0_18px_40px_-18px_rgb(75_46_131/0.45)]";
-              return (
-                <Reveal key={p.title} delay={i * 0.08}>
-                  {ext ? (
-                    <a href={p.href} target="_blank" rel="noopener noreferrer" className={cls}>
-                      {Card}
-                    </a>
-                  ) : (
-                    <Link href={p.href} className={cls}>
-                      {Card}
-                    </Link>
-                  )}
-                </Reveal>
-              );
-            })}
-          </div>
-        </div>
+              }
+            />
+            <p className="mt-8 max-w-[62ch] text-lg leading-relaxed text-ink/75">
+              Founded in 2023, the team raced its first car, Sockeye, at the 2025
+              Formula Sun Grand Prix and was named Rookie of the Year. A year later,
+              Sakura, our first car designed from the ground up, carried us to the
+              American Solar Challenge.
+            </p>
+            <ButtonLink href="/about" variant="secondary" className="mt-8">
+              Our story
+            </ButtonLink>
+          </Reveal>
+          {/* The two cars behind the headline's two years: Sockeye (2025) set back,
+              Sakura (2026) forward, held apart by a white matte rather than a shadow. */}
+          <Reveal direction="right" className="lg:col-span-6">
+            <div className="relative aspect-[5/4]">
+              <figure className="absolute left-0 top-0 w-[66%]">
+                <figcaption className="label mb-3 flex items-center gap-3 text-ink/60">
+                  <span className="tabular-nums text-ink">2025</span>
+                  <span aria-hidden="true" className="h-px w-6 bg-ink/30" />
+                  <span>
+                    {cars.sockeye.name}
+                    <span className="hidden sm:inline"> · Rookie of the Year</span>
+                  </span>
+                </figcaption>
+                <div className="relative aspect-[3/2] overflow-hidden bg-snow">
+                  <Image
+                    src={sockeyeHero.src}
+                    alt={sockeyeHero.alt}
+                    fill
+                    sizes="(min-width: 1024px) 30vw, 66vw"
+                    className="object-cover"
+                    style={{ objectPosition: sockeyeHero.position }}
+                  />
+                </div>
+              </figure>
+              <figure className="absolute bottom-0 right-0 w-[66%]">
+                <div className="relative aspect-[3/2] overflow-hidden border-[6px] border-white bg-snow sm:border-[10px]">
+                  <Image
+                    src={photos.pinesSideProfile.src}
+                    alt={photos.pinesSideProfile.alt}
+                    fill
+                    sizes="(min-width: 1024px) 30vw, 66vw"
+                    className="object-cover"
+                    style={{ objectPosition: photos.pinesSideProfile.position }}
+                  />
+                </div>
+                <figcaption className="label mt-3 flex items-center justify-end gap-3 text-ink/60">
+                  <span className="tabular-nums text-ink">2026</span>
+                  <span aria-hidden="true" className="h-px w-6 bg-ink/30" />
+                  <span>
+                    {cars.sakura.name}
+                    <span className="hidden sm:inline"> · Top American SOV team</span>
+                  </span>
+                </figcaption>
+              </figure>
+            </div>
+          </Reveal>
+        </Container>
       </section>
 
       {/* ── Partners ────────────────────────────────────────────────────── */}
-      <section className="bg-charcoal py-20 sm:py-28 text-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-8">
-          <Reveal>
+      <section className="on-night bg-night py-24 text-white sm:py-32">
+        <Container>
+          <Reveal className="grid gap-8 lg:grid-cols-12 lg:items-end">
             <SectionHeading
               tone="dark"
-              align="center"
-              eyebrow="Our partners"
-              title="The people who got us here."
-              lede="When the car needed a trailer to haul it cross-country, or funding fell short, the community stepped up every time."
+              className="lg:col-span-7"
+              title="Our partners"
             />
+            <p className="max-w-[52ch] text-lg leading-relaxed text-white/70 lg:col-span-5">
+              These companies and organizations provided the funding, equipment
+              and materials that put Sakura on the road.
+            </p>
           </Reveal>
-          <Reveal className="mt-16">
+          <Reveal className="mt-20 border-y border-white/10 py-16">
             <SponsorWall />
           </Reveal>
-          <div className="mt-16 text-center">
-            <ButtonLink href="/sponsors" variant="ghost-dark">
-              Become a sponsor
-            </ButtonLink>
+        </Container>
+      </section>
+
+      {/* ── Get involved: the sponsor ask leads, two lighter ways follow ── */}
+      <section className="bg-white">
+        <div className="grid lg:grid-cols-12">
+          <div className="on-night relative isolate overflow-hidden bg-purple text-white lg:col-span-7">
+            <Image
+              src={photos.checkeredFlag.src}
+              alt=""
+              fill
+              sizes="(min-width: 1024px) 58vw, 100vw"
+              className="-z-20 object-cover opacity-[0.12] grayscale"
+              style={{ objectPosition: photos.checkeredFlag.position }}
+            />
+            <div className="px-4 py-20 sm:px-8 sm:py-28 lg:px-12 lg:py-32 xl:pl-[max(3rem,calc((100vw-90rem)/2+3rem))]">
+              <Reveal>
+                <h2 className="display max-w-[14ch] text-[clamp(2.5rem,5.6vw,5rem)] text-balance">
+                  Put your name on the car.
+                </h2>
+                <p className="mt-6 max-w-[48ch] text-lg leading-relaxed text-white/85">
+                  Partner logos ride the full race route on the car, and partners get
+                  direct access to the students building it.
+                </p>
+                <ButtonLink href="/sponsors" variant="on-dark" className="mt-10">
+                  Become a sponsor
+                </ButtonLink>
+              </Reveal>
+            </div>
+          </div>
+
+          <div className="grid lg:col-span-5">
+            <Reveal className="flex flex-col justify-center border-b border-line px-4 py-14 sm:px-8 lg:px-12">
+              <h3 className="display text-3xl">Donate</h3>
+              <p className="mt-3 max-w-[44ch] leading-relaxed text-ink/70">
+                Individual gifts and donated materials help fund building and racing
+                the car.
+              </p>
+              <ArrowLink href={links.donate} className="mt-5">
+                Give to the team
+              </ArrowLink>
+            </Reveal>
+            <Reveal className="flex flex-col justify-center px-4 py-14 sm:px-8 lg:px-12">
+              <h3 className="display text-3xl">Join the team</h3>
+              <p className="mt-3 max-w-[44ch] leading-relaxed text-ink/70">
+                Applications are open for the Mechanical, Electrical and Business
+                subteams. No experience is required.
+              </p>
+              <ArrowLink href={APPLY_PATH} className="mt-5">
+                Apply
+              </ArrowLink>
+            </Reveal>
           </div>
         </div>
       </section>

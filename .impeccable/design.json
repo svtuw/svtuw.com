@@ -1,0 +1,387 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-11T08:01:02+00:00",
+  "title": "Design System: Washington Solar Car",
+  "extensions": {
+    "colorMeta": {
+      "night": {
+        "role": "neutral",
+        "displayName": "Night",
+        "canonical": "oklch(15.1% 0.006 286)",
+        "tonalRamp": [
+          "#0b0b0e",
+          "#252528",
+          "#414245",
+          "#616165",
+          "#828286",
+          "#a4a4a9",
+          "#c8c9cd",
+          "#eeeef3"
+        ]
+      },
+      "carbon": {
+        "role": "neutral",
+        "displayName": "Carbon",
+        "canonical": "oklch(20.2% 0.010 285)",
+        "tonalRamp": [
+          "#0b0b0f",
+          "#24242a",
+          "#414147",
+          "#606067",
+          "#818288",
+          "#a4a4ab",
+          "#c8c8cf",
+          "#edeef5"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "oklch(100.0% 0.000 90)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "snow": {
+        "role": "neutral",
+        "displayName": "Snow",
+        "canonical": "oklch(96.5% 0.004 286)",
+        "tonalRamp": [
+          "#0b0b0d",
+          "#252527",
+          "#424244",
+          "#616163",
+          "#828285",
+          "#a5a5a7",
+          "#c9c9cc",
+          "#eeeef1"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(17.9% 0.006 286)",
+        "tonalRamp": [
+          "#0b0b0e",
+          "#252528",
+          "#414245",
+          "#616165",
+          "#828286",
+          "#a4a4a9",
+          "#c8c9cd",
+          "#eeeef2"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "canonical": "oklch(90.2% 0.008 286)",
+        "tonalRamp": [
+          "#0b0b0e",
+          "#252529",
+          "#414146",
+          "#616166",
+          "#828287",
+          "#a4a4aa",
+          "#c8c8ce",
+          "#eeeef4"
+        ]
+      },
+      "purple": {
+        "role": "primary",
+        "displayName": "Spirit Purple",
+        "canonical": "oklch(38.5% 0.136 295)",
+        "tonalRamp": [
+          "#0c0819",
+          "#281d41",
+          "#46366e",
+          "#67509e",
+          "#8872c3",
+          "#a999da",
+          "#ccc1f0",
+          "#f0eaff"
+        ]
+      },
+      "husky": {
+        "role": "primary",
+        "displayName": "Husky Deep",
+        "canonical": "oklch(28.4% 0.158 293)",
+        "tonalRamp": [
+          "#0c071b",
+          "#271c46",
+          "#453476",
+          "#664da9",
+          "#876fce",
+          "#a798e3",
+          "#cac1f7",
+          "#efeaff"
+        ]
+      },
+      "lilac": {
+        "role": "secondary",
+        "displayName": "Lilac",
+        "canonical": "oklch(75.7% 0.093 300)",
+        "tonalRamp": [
+          "#0d0914",
+          "#282038",
+          "#473a5f",
+          "#69568a",
+          "#8a77ad",
+          "#ab9cc8",
+          "#cdc3e3",
+          "#f1ebfe"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page titles in night headers; the home hero h1 is the team name at clamp(1.875rem, 9.2vw, 7.5rem), 0.86 line-height, with the tagline below in lilac at normal weight."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings via SectionHeading; medium step clamp(1.75rem, 3.4vw, 2.75rem)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "In-section sub-headings, spec group headings, and stat figures with tabular numerals."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Ledes and paragraphs at 44 to 62ch; ink at 70 to 75% on white, white at 72 to 85% on night."
+      },
+      "ui-caps": {
+        "displayName": "UI Caps",
+        "purpose": "Buttons, arrow links and nav links only."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Data labels only (stat dt, table caption, footer column heading, role). Never above a heading."
+      },
+      "link-caps": {
+        "displayName": "Link caps",
+        "purpose": "Arrow links at 15px, never smaller than the body copy they follow."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-settle",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Load-time header motion: photo settle and heading rise."
+      },
+      {
+        "name": "hero-settle",
+        "value": "scale(1.07) to scale(1), 2.4s ease-settle, once on load",
+        "purpose": "Header and hero photographs settle into place."
+      },
+      {
+        "name": "rise-in",
+        "value": "translateY(18px) and opacity 0 to rest, 0.9s ease-settle; stagger 120ms and 220ms",
+        "purpose": "Header title, subtitle and actions on load."
+      },
+      {
+        "name": "reveal",
+        "value": "y 14px (or x 14px) to rest, no fade, 0.7s expo.out, once at 88% viewport",
+        "purpose": "Section content easing into place on scroll; always fully visible, never reverses."
+      },
+      {
+        "name": "count-up",
+        "value": "1600ms exponential ease-out (1 - 2^(-10t)), once at 60% visible",
+        "purpose": "Verified figures; clock times and values under 2 hold still."
+      },
+      {
+        "name": "state-color",
+        "value": "200ms",
+        "purpose": "Button and link colour transitions."
+      },
+      {
+        "name": "arrow-nudge",
+        "value": "translateX(4px), 300ms ease-out",
+        "purpose": "Arrow on hover of buttons and arrow links."
+      },
+      {
+        "name": "nav-solid",
+        "value": "background and border 300ms after 24px of scroll",
+        "purpose": "Nav turns from transparent fade to solid night."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "all animation and transition durations 0.01ms",
+        "purpose": "Everything renders in its final state under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ],
+    "focus": {
+      "value": "2px solid #4b2e83, offset 3px; #b9a3e3 inside .on-night",
+      "purpose": "One focus treatment site-wide."
+    },
+    "scrims": [
+      {
+        "name": "header-scrim",
+        "value": "linear-gradient(to top, rgb(11 11 14/0.9) 0%, rgb(11 11 14/0.68) 30%, rgb(11 11 14/0) 60%)",
+        "purpose": "Inner page header photographs."
+      },
+      {
+        "name": "hero-scrim",
+        "value": "linear-gradient(to right, rgb(11 11 14/0.88) 0%, rgb(11 11 14/0.55) 42%, rgb(11 11 14/0) 75%), linear-gradient(to top, rgb(11 11 14/0.7) 0%, rgb(11 11 14/0) 45%)",
+        "purpose": "Home hero, headline lower left."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Purple fill for the one main action in a section.",
+      "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\">Become a sponsor <svg viewBox=\"0 0 20 20\" aria-hidden=\"true\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"square\"><path d=\"M3 10h13M11 4.5 16.5 10 11 15.5\"/></svg></a>",
+      "css": ".ds-btn{font-family:var(--font-archivo), Archivo, ui-sans-serif, system-ui, sans-serif;font-stretch:112%;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;font-size:0.8125rem;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:12px 24px;border-radius:0;border:1px solid transparent;text-decoration:none;cursor:pointer;transition:background-color 200ms,color 200ms,border-color 200ms;} .ds-btn svg{transition:transform 300ms ease-out;} .ds-btn:hover svg{transform:translateX(4px);} .ds-btn:focus-visible{outline:2px solid #4b2e83;outline-offset:3px;} .ds-btn-primary{background:#4b2e83;color:#fff;} .ds-btn-primary:hover{background:#32006e;}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Outline beside a primary on white or snow grounds.",
+      "html": "<a class=\"ds-btn ds-btn-secondary\" href=\"#\">Get in touch <svg viewBox=\"0 0 20 20\" aria-hidden=\"true\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"square\"><path d=\"M3 10h13M11 4.5 16.5 10 11 15.5\"/></svg></a>",
+      "css": ".ds-btn{font-family:var(--font-archivo), Archivo, ui-sans-serif, system-ui, sans-serif;font-stretch:112%;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;font-size:0.8125rem;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:12px 24px;border-radius:0;border:1px solid transparent;text-decoration:none;cursor:pointer;transition:background-color 200ms,color 200ms,border-color 200ms;} .ds-btn svg{transition:transform 300ms ease-out;} .ds-btn:hover svg{transform:translateX(4px);} .ds-btn:focus-visible{outline:2px solid #4b2e83;outline-offset:3px;} .ds-btn-secondary{background:transparent;color:#111114;border-color:rgb(17 17 20/0.25);} .ds-btn-secondary:hover{background:#111114;color:#fff;border-color:#111114;}"
+    },
+    {
+      "name": "On-Dark and Ghost Buttons",
+      "kind": "button",
+      "refersTo": "button-on-dark",
+      "description": "White fill and white outline pair for purple and night bands and over photography.",
+      "html": "<div class=\"ds-night\"><a class=\"ds-btn ds-btn-ondark\" href=\"#\">Become a sponsor <svg viewBox=\"0 0 20 20\" aria-hidden=\"true\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"square\"><path d=\"M3 10h13M11 4.5 16.5 10 11 15.5\"/></svg></a> <a class=\"ds-btn ds-btn-ghost\" href=\"#\">Meet Sakura <svg viewBox=\"0 0 20 20\" aria-hidden=\"true\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"square\"><path d=\"M3 10h13M11 4.5 16.5 10 11 15.5\"/></svg></a></div>",
+      "css": ".ds-btn{font-family:var(--font-archivo), Archivo, ui-sans-serif, system-ui, sans-serif;font-stretch:112%;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;font-size:0.8125rem;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:12px 24px;border-radius:0;border:1px solid transparent;text-decoration:none;cursor:pointer;transition:background-color 200ms,color 200ms,border-color 200ms;} .ds-btn svg{transition:transform 300ms ease-out;} .ds-btn:hover svg{transform:translateX(4px);} .ds-btn:focus-visible{outline:2px solid #4b2e83;outline-offset:3px;} .ds-night{background:#0b0b0e;padding:24px;display:inline-block;} .ds-night .ds-btn:focus-visible{outline-color:#b9a3e3;} .ds-btn-ondark{background:#fff;color:#111114;} .ds-btn-ondark:hover{background:#b9a3e3;} .ds-btn-ghost{background:transparent;color:#fff;border-color:rgb(255 255 255/0.45);margin-left:12px;} .ds-btn-ghost:hover{background:#fff;color:#111114;border-color:#fff;}"
+    },
+    {
+      "name": "Arrow Link",
+      "kind": "custom",
+      "refersTo": "arrow-link",
+      "description": "Secondary action: underlined caps with a trailing arrow, purple on light, lilac on night.",
+      "html": "<a class=\"ds-arrow\" href=\"#\"><span>Give to the team</span><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"square\"><path d=\"M3 10h13M11 4.5 16.5 10 11 15.5\"/></svg></a>",
+      "css": ".ds-arrow{font-family:var(--font-archivo), Archivo, ui-sans-serif, system-ui, sans-serif;font-stretch:112%;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;font-size:0.8125rem;display:inline-flex;align-items:center;gap:12px;min-height:44px;color:#4b2e83;text-decoration:none;transition:color 200ms;} .ds-arrow span{border-bottom:1px solid currentColor;padding-bottom:4px;} .ds-arrow svg{transition:transform 300ms ease-out;} .ds-arrow:hover{color:#32006e;} .ds-arrow:hover svg{transform:translateX(4px);} .ds-arrow:focus-visible{outline:2px solid #4b2e83;outline-offset:3px;}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-bar",
+      "description": "Fixed night bar: caps links with a lilac current underline, ghost Donate, purple Sponsor us.",
+      "html": "<header class=\"ds-nav\"><strong class=\"ds-nav-logo\">UW SOLAR</strong><nav class=\"ds-nav-links\"><a href=\"#\" aria-current=\"page\">About</a><a href=\"#\">Cars</a><a href=\"#\">Team</a><a href=\"#\">Sponsors</a></nav><div class=\"ds-nav-actions\"><a class=\"ds-nav-ghost\" href=\"#\">Donate</a><a class=\"ds-nav-cta\" href=\"#\">Sponsor us</a></div></header>",
+      "css": ".ds-nav{display:flex;align-items:center;justify-content:space-between;gap:24px;height:80px;padding:0 48px;background:rgb(11 11 14/0.95);border-bottom:1px solid rgb(255 255 255/0.1);color:#fff;} .ds-nav-logo{font-family:var(--font-archivo), Archivo, ui-sans-serif, system-ui, sans-serif;font-stretch:125%;font-weight:850;font-size:1.125rem;} .ds-nav-links{display:flex;gap:4px;} .ds-nav-links a,.ds-nav-ghost,.ds-nav-cta{font-family:var(--font-archivo), Archivo, ui-sans-serif, system-ui, sans-serif;font-stretch:112%;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;font-size:0.8125rem;text-decoration:none;} .ds-nav-links a{position:relative;padding:12px 16px;color:rgb(255 255 255/0.7);transition:color 200ms;} .ds-nav-links a:hover,.ds-nav-links a[aria-current]{color:#fff;} .ds-nav-links a::after{content:'';position:absolute;left:16px;right:16px;bottom:6px;height:2px;background:#b9a3e3;transform:scaleX(0);transform-origin:left;transition:transform 300ms;} .ds-nav-links a[aria-current]::after{transform:scaleX(1);} .ds-nav-links a:focus-visible,.ds-nav-actions a:focus-visible{outline:2px solid #b9a3e3;outline-offset:3px;} .ds-nav-actions{display:flex;gap:8px;} .ds-nav-ghost,.ds-nav-cta{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;color:#fff;transition:background-color 200ms,color 200ms;} .ds-nav-ghost{border:1px solid rgb(255 255 255/0.4);} .ds-nav-ghost:hover{background:#fff;color:#111114;} .ds-nav-cta{background:#4b2e83;} .ds-nav-cta:hover{background:#32006e;}"
+    },
+    {
+      "name": "Stat Band",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Verified figures in expanded black caps over data labels, divided by hairline rules; figures count up once.",
+      "html": "<dl class=\"ds-stats\"><div><dt>Official race miles</dt><dd>1,749.4</dd></div><div><dt>SOV class overall</dt><dd>4th</dd></div><div><dt>Students</dt><dd>~50</dd></div></dl>",
+      "css": ".ds-stats{display:grid;grid-template-columns:repeat(3,1fr);margin:0;background:#fff;color:#111114;} .ds-stats div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:8px;padding:32px;} .ds-stats div+div{border-left:1px solid #dedee4;} .ds-stats dt{font-family:var(--font-archivo), Archivo, ui-sans-serif, system-ui, sans-serif;font-stretch:112%;font-size:0.75rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:rgb(17 17 20/0.6);} .ds-stats dd{margin:0;font-family:var(--font-archivo), Archivo, ui-sans-serif, system-ui, sans-serif;font-stretch:125%;font-weight:850;text-transform:uppercase;letter-spacing:-0.01em;line-height:1;font-size:3rem;font-variant-numeric:tabular-nums;}"
+    },
+    {
+      "name": "Ruled Spec List",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "The card replacement: a 2px ink top rule over label/value rows on 1px line rules.",
+      "html": "<section class=\"ds-spec\"><h3>Electrical</h3><dl><div><dt>Array</dt><dd>4 m²</dd></div><div><dt>Battery</dt><dd>5 kWh</dd></div></dl></section>",
+      "css": ".ds-spec{max-width:420px;color:#111114;font-family:var(--font-archivo), Archivo, ui-sans-serif, system-ui, sans-serif;} .ds-spec h3{margin:0;padding-bottom:12px;border-bottom:2px solid #111114;font-stretch:125%;font-weight:850;text-transform:uppercase;font-size:1.5rem;letter-spacing:-0.01em;line-height:0.92;} .ds-spec dl{margin:0;} .ds-spec div{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:14px 0;border-bottom:1px solid #dedee4;} .ds-spec dt{color:rgb(17 17 20/0.65);} .ds-spec dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums;text-align:right;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Paddock at Night",
+    "overview": "This is the motorsport team site, played straight. Race photography and verified results do the persuading; the interface stays out of their way. Two grounds alternate down every page: near-black night for the photography, the car and the partners, and plain white for reading and results. One variable grotesque, Archivo, carries the whole hierarchy on its width axis: expanded black capitals for headlines and figures, normal width for reading. UW Spirit Purple is the team's colour and the site's single call to action.\n\nDensity is generous and editorial rather than dashboard-tight. Sections breathe on 96 to 128px of vertical padding, content sits in a 1440px frame on a 12-column grid, and structure comes from hairline rules rather than boxes. Nothing floats: no shadows, no rounded corners, no cards. Depth exists only inside photographs, under dark scrims.\n\nThe site rejects the light off-white template with mono telemetry labels and condensed caps that the team's previous site used.",
+    "keyCharacteristics": [
+      "Night and white grounds alternate; snow is the second light ground.",
+      "One family on the width axis: 125% expanded black caps for display, 100% for body.",
+      "Purple fills actions; lilac is accent text on night.",
+      "Square corners everywhere; hairline rules replace cards.",
+      "Every page opens on a night header and closes on its own call-to-action band.",
+      "Motion is once-only: photos settle, headings rise, verified figures count up."
+    ],
+    "rules": [
+      {
+        "name": "The Purple Fills, Lilac Speaks Rule",
+        "body": "Spirit Purple is a fill (buttons, bands, markers) and text only on light grounds. On night, accent text is always lilac, never purple.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Grounds Rule",
+        "body": "A section is night or light. Consecutive light sections alternate white and snow; there is no third tinted ground and no gradient ground.",
+        "section": "colors"
+      },
+      {
+        "name": "The Width Axis Rule",
+        "body": "Hierarchy comes from Archivo's width and weight. Never introduce a second family, a mono face, or a condensed display.",
+        "section": "typography"
+      },
+      {
+        "name": "The Label Is Data Rule",
+        "body": "The small uppercase label names a value that sits with it (a figure, a row, a role). It never sits above a heading as an introduction.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Figures Rule",
+        "body": "Every number set in display type uses tabular numerals so counting figures do not jitter.",
+        "section": "typography"
+      },
+      {
+        "name": "The Same Frame Rule",
+        "body": "Nav, headers, sections and footer all start from the same container edge. Full-bleed is reserved for photographs and grounds, never for text.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat Ground Rule",
+        "body": "Surfaces never lift. Separation comes from a change of ground or a rule, never from a shadow.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Rules Not Cards Rule",
+        "body": "Grouped content is a ruled list, never a bordered or filled card. If a group needs a frame, it gets a 2px ink top rule and nothing else.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do alternate night and light sections, using snow (#f3f3f6) only to separate two light sections in a row.",
+      "Do use Spirit Purple (#4b2e83) for fills and buttons, and lilac (#b9a3e3) for any accent text on night.",
+      "Do set headlines and figures in Archivo at 125% width, weight 850, uppercase, with tabular numerals for numbers.",
+      "Do head every list, table and stat group with a 2px ink rule and divide rows with 1px line rules.",
+      "Do open every page on a night header and close it on its own call-to-action band before the footer.",
+      "Do let verified figures count up once on entry, and keep clock times still.",
+      "Do keep every motion once-only and fully disabled under reduced motion."
+    ],
+    "donts": [
+      "Don't fade content in on scroll. Section reveals only ease 14px into place over 0.7s; content is fully visible from the first frame.",
+      "Don't place a small uppercase label above a heading; labels name data, they do not introduce sections.",
+      "Don't round corners, add box shadows, or wrap content in cards.",
+      "Don't set purple text on a night ground.",
+      "Don't add a second typeface, a monospace telemetry face, or condensed caps.",
+      "Don't style photographs as Polaroids, tilt them, or give them drop shadows; overlap uses the white matte.",
+      "Don't use a novel icon where a standard one exists (menu, close, chevron).",
+      "Don't introduce new colour tokens or reach for the legacy aliases (paper, surface, mist, charcoal, cream, accent); they exist only for the gallery lightbox and the lab racing grid."
+    ]
+  }
+}

@@ -4,7 +4,7 @@ import Reveal from "@/components/ScrollReveal";
 import SubTeamPanels from "@/components/SubTeamPanels";
 import PhotoGallery from "@/components/PhotoGallery";
 import SpotlightCard from "@/components/SpotlightCard";
-import { ButtonLink, SectionHeading } from "@/components/ui";
+import { ButtonLink, Container, SectionHeading } from "@/components/ui";
 import { alumniEmployers, joining, leadership, spotlightCards, subTeams } from "@/lib/data";
 import { galleryPhotos } from "@/lib/gallery";
 import { photos } from "@/lib/photos";
@@ -25,18 +25,20 @@ export default function TeamPage() {
   return (
     <>
       <PageHeader
-        eyebrow="~50 students · 3 subteams"
         title="Team"
-        subtitle="Organized into subteams so every member owns real work."
-        photo={photos.pitCrewThree}
-      />
+        subtitle="About 50 students across three subteams: Mechanical, Electrical and Business. Every member owns real work on the car."
+        // Cropped low for the wide header so the car rides above the title band.
+        photo={{ ...photos.pitCrewThree, position: "50% 95%" }}
+      >
+        <ButtonLink href={APPLY_PATH}>Join the team</ButtonLink>
+      </PageHeader>
 
       {/* ── Subteams ────────────────────────────────────────────────────── */}
-      <section className="bg-paper py-20 sm:py-28">
-        <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-8 lg:grid-cols-12">
+      <section className="bg-white py-24 sm:py-32">
+        <Container className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-4">
             <SectionHeading
-              eyebrow="Subteams"
+              size="md"
               title="Pick where you build."
               lede="Open a subteam to see the projects it owns this season."
             />
@@ -44,33 +46,38 @@ export default function TeamPage() {
           <Reveal className="lg:col-span-8">
             <SubTeamPanels teams={subTeams} />
           </Reveal>
-        </div>
+        </Container>
       </section>
 
       {/* ── What joining looks like ─────────────────────────────────────── */}
-      <section className="border-y border-line bg-surface py-20 sm:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-8">
+      <section className="bg-snow py-24 sm:py-32">
+        <Container>
           <Reveal>
-            <SectionHeading eyebrow="Joining" title="What it actually takes." />
+            <SectionHeading title="What to expect" />
           </Reveal>
-          <div className="mt-12 grid gap-px overflow-hidden rounded-sm border border-line bg-line md:grid-cols-3">
-            {JOINING.map((j, i) => (
-              <Reveal key={j.label} delay={i * 0.06} className="bg-surface p-6 sm:p-8">
-                <h3 className="eyebrow text-purple">{j.label}</h3>
-                <p className="mt-3 text-lg leading-relaxed text-ink/80">{j.body}</p>
-              </Reveal>
-            ))}
-          </div>
-        </div>
+          <Reveal className="mt-14">
+            <dl className="grid border-t-2 border-ink md:grid-cols-3">
+              {JOINING.map((j, i) => (
+                <div
+                  key={j.label}
+                  className={`border-b border-line py-8 md:border-b-0 ${i > 0 ? "md:border-l md:pl-8" : ""} md:pr-8`}
+                >
+                  <dt className="display text-xl">{j.label}</dt>
+                  <dd className="mt-4 text-lg leading-relaxed text-ink/75">{j.body}</dd>
+                </div>
+              ))}
+            </dl>
+          </Reveal>
+        </Container>
       </section>
 
       {/* ── What you get ────────────────────────────────────────────────── */}
-      <section className="bg-mist py-20 sm:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-8">
+      <section className="on-night bg-night py-24 text-white sm:py-32">
+        <Container>
           <Reveal>
-            <SectionHeading eyebrow="What you get" title="More than a line on a résumé." />
+            <SectionHeading tone="dark" title="What members gain" />
           </Reveal>
-          <div className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-14 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {spotlightCards.map((card, i) => (
               <Reveal key={card.title} delay={i * 0.06}>
                 <SpotlightCard title={card.title} description={card.description} photo={photos[card.photo]} />
@@ -78,82 +85,80 @@ export default function TeamPage() {
             ))}
           </div>
           {/* Keyed to (hover: hover) rather than width: input method, not size. */}
-          <p className="mt-4 text-sm text-ink/65">
-            <span className="[@media(hover:hover)]:hidden">Tap a card for more.</span>
-            <span className="hidden [@media(hover:hover)]:inline">Hover a card for more.</span>
+          <p className="mt-5 text-sm text-white/60">
+            <span className="[@media(hover:hover)]:hidden">Tap a photo for more.</span>
+            <span className="hidden [@media(hover:hover)]:inline">Hover a photo for more.</span>
           </p>
-        </div>
+        </Container>
       </section>
 
       {/* ── Leadership ──────────────────────────────────────────────────── */}
-      <section className="bg-paper py-20 sm:py-28">
-        <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-8 lg:grid-cols-12">
+      <section className="bg-white py-24 sm:py-32">
+        <Container className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-4">
-            <SectionHeading eyebrow="Leadership" title="Who runs it." />
+            <SectionHeading size="md" title="Leadership" />
           </Reveal>
           <Reveal className="lg:col-span-8">
-            <ul className="border-t border-ink">
+            <ul className="border-t-2 border-ink">
               {leadership.map((person) => (
                 <li
                   key={person.role}
-                  className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line py-5"
+                  className="grid gap-1 border-b border-line py-6 sm:grid-cols-12 sm:items-baseline sm:gap-6"
                 >
-                  <span className="display text-3xl text-ink">{person.tbd ? "TBD" : person.name}</span>
-                  <span className="eyebrow text-purple">{person.role}</span>
+                  <span className="display text-[clamp(1.5rem,2.6vw,2.25rem)] sm:col-span-8">
+                    {person.tbd ? "TBD" : person.name}
+                  </span>
+                  <span className="label text-purple sm:col-span-4 sm:text-right">{person.role}</span>
                 </li>
               ))}
             </ul>
           </Reveal>
-        </div>
+        </Container>
       </section>
 
       {/* ── Gallery ─────────────────────────────────────────────────────── */}
-      <section className="border-t border-line bg-surface py-20 sm:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-8">
+      <section className="bg-snow py-24 sm:py-32">
+        <Container>
           <Reveal>
-            <SectionHeading
-              eyebrow="A season in photos"
-              title="From the shop floor to the finish line."
-            />
+            <SectionHeading title="The 2026 season in photos" />
           </Reveal>
-          <Reveal className="mt-12">
+          <Reveal className="mt-14">
             <PhotoGallery photos={galleryPhotos} />
           </Reveal>
-        </div>
+        </Container>
       </section>
 
       {/* ── Alumni ──────────────────────────────────────────────────────── */}
-      <section className="border-t border-line bg-paper py-20 sm:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-8">
-          <Reveal>
-            <SectionHeading eyebrow="Where our alumni go" title="From the paddock to industry." />
+      <section className="bg-white py-24 sm:py-32">
+        <Container className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <Reveal className="lg:col-span-4">
+            <SectionHeading size="md" title="Where our alumni work" />
           </Reveal>
-          <Reveal>
-            <ul className="mt-10 flex flex-wrap gap-2.5">
+          <Reveal className="lg:col-span-8">
+            <ul className="grid grid-cols-1 border-t-2 border-ink sm:grid-cols-2 lg:grid-cols-3">
               {alumniEmployers.map((employer) => (
-                <li
-                  key={employer}
-                  className="rounded-full border border-line bg-surface px-4 py-2 text-[0.95rem] text-ink"
-                >
+                <li key={employer} className="border-b border-line py-4 text-lg font-semibold">
                   {employer}
                 </li>
               ))}
             </ul>
           </Reveal>
-        </div>
+        </Container>
       </section>
 
-      <section className="border-t border-line bg-mist py-20 sm:py-24">
-        <Reveal className="mx-auto flex max-w-7xl flex-col gap-8 px-4 sm:px-8 lg:flex-row lg:items-end lg:justify-between">
-          <SectionHeading
-            eyebrow="No experience required"
-            title="Come build the car."
-            lede="Engineers, designers, writers, photographers and business students, roughly fifty of them, one car."
-          />
-          <ButtonLink href={APPLY_PATH} className="shrink-0">
-            Join the Team
-          </ButtonLink>
-        </Reveal>
+      <section className="bg-purple py-24 text-white sm:py-28 on-night">
+        <Container>
+          <Reveal className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
+            <SectionHeading
+              tone="dark"
+              title="No experience required. Come build the car."
+              lede="Engineers, designers, writers, photographers and business students, about 50 in all, build and race one car together."
+            />
+            <ButtonLink href={APPLY_PATH} variant="on-dark" className="shrink-0">
+              Join the team
+            </ButtonLink>
+          </Reveal>
+        </Container>
       </section>
     </>
   );

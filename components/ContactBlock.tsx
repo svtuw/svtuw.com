@@ -1,6 +1,6 @@
 import { contact } from "@/lib/data";
 import { external, links } from "@/lib/site";
-import { Arrow } from "./ui";
+import { Arrow, Container } from "./ui";
 
 const CHANNELS = [
   { label: "Email", value: links.email, href: `mailto:${links.email}`, ext: false },
@@ -10,33 +10,33 @@ const CHANNELS = [
 
 export default function ContactBlock() {
   return (
-    <section id="contact" className="bg-paper py-16 sm:py-24 scroll-mt-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-8">
-        <ul className="grid gap-4 md:grid-cols-3">
+    <section id="contact" className="scroll-mt-24 bg-white py-20 sm:py-28">
+      <Container>
+        <ul className="border-t-2 border-ink">
           {CHANNELS.map((c) => (
-            <li key={c.label}>
+            <li key={c.label} className="border-b border-line">
               <a
                 href={c.href}
                 {...(c.ext ? external : {})}
-                className="group flex h-full min-h-32 flex-col justify-between rounded-sm border border-line bg-surface p-6 transition-colors hover:border-purple"
+                className="group grid min-h-24 items-center gap-2 py-6 sm:grid-cols-12 sm:gap-6"
               >
-                <span className="eyebrow text-purple">{c.label}</span>
-                <span className="mt-6 flex items-center justify-between gap-3 break-all text-lg font-medium text-ink">
+                <span className="label text-ink/55 sm:col-span-3">{c.label}</span>
+                <span className="display break-all text-[clamp(1.5rem,3.4vw,2.75rem)] transition-colors group-hover:text-purple sm:col-span-8">
                   {c.value}
-                  <Arrow className="text-purple transition-transform group-hover:translate-x-1" />
                 </span>
+                <Arrow className="hidden h-6 w-6 justify-self-end text-purple transition-transform duration-300 group-hover:translate-x-1 sm:col-span-1 sm:block" />
               </a>
             </li>
           ))}
         </ul>
-        <div className="mt-10 grid gap-6 border-t border-line pt-8 sm:grid-cols-2">
-          <div>
-            <p className="eyebrow text-ink/65">Find us</p>
-            <p className="display mt-2 text-3xl text-ink">{contact.location}</p>
+        <div className="mt-14 grid gap-6 sm:grid-cols-12">
+          <p className="label text-ink/55 sm:col-span-3">Find us</p>
+          <div className="sm:col-span-9">
+            <p className="display text-2xl">{contact.location}</p>
+            <p className="mt-3 text-lg text-ink/70">{contact.eventLine}</p>
           </div>
-          <p className="text-lg text-ink/70 sm:self-end">{contact.eventLine}</p>
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

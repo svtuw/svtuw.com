@@ -88,7 +88,7 @@ export const photos = {
   ),
   pitSponsorTent: sakura(
     "scgp_event-2.jpg",
-    "The team and car in the pit lane with event sponsor tents in the background",
+    "Overhead view of Sakura on an empty stretch of track, its solar array covering the body",
     "48% 56%"
   ),
   teammatesGoofing: sakura(
@@ -120,6 +120,51 @@ export const photos = {
     "Aerial view of Sakura taking a corner on the track",
     "48% 56%"
   ),
+  // From the race-season gallery (public/gallery/full, 2400x1600).
+  startLineup: {
+    src: "/gallery/full/55427301991.jpg",
+    alt: "Sakura, car #86, lined up with other solar cars during the 2026 race season",
+    width: 2400,
+    height: 1600,
+    car: "sakura",
+    // Car fills the lower right; the open road and sky to its left take type.
+    position: "72% 100%",
+  },
+  checkeredFlag: {
+    src: "/gallery/full/55429885151.jpg",
+    alt: "A checkered flag waved over Sakura, car #86, parked on a checkered mat",
+    width: 2400,
+    height: 1600,
+    car: "sakura",
+    position: "40% 60%",
+  },
+  trackOverhead: {
+    src: "/gallery/full/55413625535.jpg",
+    alt: "Overhead view of Sakura on an empty stretch of track, its solar array covering the body",
+    width: 2400,
+    height: 1600,
+    car: "sakura",
+    // Car sits dead centre; biased up so it clears the header's title band.
+    position: "50% 65%",
+  },
+  routeFinish: {
+    src: "/gallery/full/55442474672.jpg",
+    alt: "The team celebrating with Sakura under the Texas Route 66 Festival arch, holding an American flag and a team banner",
+    width: 2400,
+    height: 1600,
+    car: "sakura",
+    // Arch crown and the team both sit in the upper-middle band.
+    position: "50% 42%",
+  },
+  openRoad: {
+    src: "/gallery/full/55424992334.jpg",
+    alt: "Sakura alone on a two-lane road through wooded hills during the 2026 race season",
+    width: 2400,
+    height: 1600,
+    car: "sakura",
+    // Biased low so the car rides up out of the title band.
+    position: "55% 95%",
+  },
 } satisfies Record<string, Photo>;
 
 /**
@@ -208,3 +253,32 @@ const galleryFiles = [
 export const gallery: Photo[] = galleryFiles.map((file) =>
   sakura(file, `${TEAM_NAME} on track with Sakura`)
 );
+
+/**
+ * Sakura CAD drawings supplied by the team. The wireframeN.png originals carry
+ * their lines in the alpha channel (cut-outs in a black sheet for 2 and 3,
+ * opaque strokes for 1), and their hairlines vanish when downscaled, so the
+ * site ships wireframeN-line.png: the line mask thickened at full resolution,
+ * trimmed, downscaled and recoloured near-white on a transparent ground, for
+ * night sections only.
+ */
+export const sakuraDrawings = [
+  {
+    src: "/images/sakura/wireframe1-line.png",
+    alt: "Isometric wireframe of Sakura's chassis, roll cage and suspension mounts",
+    width: 1231,
+    height: 710,
+  },
+  {
+    src: "/images/sakura/wireframe2-line.png",
+    alt: "Engineering drawing sheet of Sakura in plan view, with a front elevation",
+    width: 2000,
+    height: 1445,
+  },
+  {
+    src: "/images/sakura/wireframe3-line.png",
+    alt: "Front elevation drawing of Sakura showing the roll cage, body section and three wheels",
+    width: 1600,
+    height: 1172,
+  },
+] as const;

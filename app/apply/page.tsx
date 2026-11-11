@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import PageHeader from "@/components/PageHeader";
 import Reveal from "@/components/ScrollReveal";
-import { Arrow } from "@/components/ui";
+import { Arrow, Container } from "@/components/ui";
 import { joining } from "@/lib/data";
+import { photos } from "@/lib/photos";
 import { TEAM_NAME, external, links } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -12,22 +13,22 @@ export const metadata: Metadata = {
 
 /**
  * One entry per subteam, in the same order as the Team page. All three are
- * open, so every card renders the same way.
+ * open, so every row renders the same way.
  */
 const PATHS = [
   {
     name: "Mechanical",
-    blurb: "Aeroshell, chassis, suspension, composites, and the tooling around the car.",
+    blurb: "The aeroshell, chassis, suspension and carbon-fiber structures, plus the tools that support the car.",
     href: links.applyMechanical,
   },
   {
     name: "Electrical",
-    blurb: "Boards, firmware, the solar array, and the systems that move the car.",
+    blurb: "Circuit boards, firmware, the solar array and the systems that power and control the car.",
     href: links.applyElectrical,
   },
   {
     name: "Business",
-    blurb: "Sponsorship, outreach, and everything that keeps the team funded.",
+    blurb: "Sponsorship, outreach and fundraising.",
     href: links.applyBusiness,
   },
 ];
@@ -36,46 +37,51 @@ export default function ApplyPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Join us"
         title="Apply"
-        subtitle="Pick the subteam you want to build with. No experience required."
+        subtitle="Choose the subteam you want to join. No experience is required."
+        photo={photos.wiringCloseup}
       />
 
-      <section className="bg-paper py-16 sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-8">
-          <div className="grid gap-4 md:grid-cols-3">
-            {PATHS.map((path, i) => (
-              <Reveal key={path.name} delay={i * 0.06}>
+      <section className="bg-white py-20 sm:py-28">
+        <Container>
+          <ul className="border-t-2 border-ink">
+            {PATHS.map((path) => (
+              <Reveal as="li" key={path.name} className="border-b border-line">
                 <a
                   href={path.href}
                   {...external}
-                  className="group flex h-full min-h-64 flex-col rounded-sm border border-line bg-surface p-7 transition-[border-color,box-shadow] hover:border-purple hover:shadow-[0_18px_40px_-20px_rgb(75_46_131/0.45)]"
+                  className="group grid gap-4 py-10 md:grid-cols-12 md:items-center md:gap-8"
                 >
-                  <span className="eyebrow text-ink/65">0{i + 1}</span>
-                  <h2 className="display mt-3 text-5xl text-ink">{path.name}</h2>
-                  <p className="mt-3 flex-1 leading-relaxed text-ink/70">{path.blurb}</p>
-                  <span className="mt-8 inline-flex items-center gap-2 font-display text-lg font-semibold uppercase tracking-wide text-purple">
+                  <h2 className="display text-[clamp(2rem,3.4vw,3.25rem)] leading-none transition-colors group-hover:text-purple md:col-span-5">
+                    {path.name}
+                  </h2>
+                  <p className="max-w-[52ch] text-lg leading-relaxed text-ink/70 md:col-span-4">{path.blurb}</p>
+                  <span className="ui-caps inline-flex min-h-12 items-center justify-center gap-3 bg-purple px-6 text-[0.8125rem] text-white transition-colors group-hover:bg-husky md:col-span-3 md:justify-self-end">
                     Apply to {path.name}
-                    <Arrow className="transition-transform group-hover:translate-x-1" />
+                    <Arrow className="transition-transform duration-300 group-hover:translate-x-1" />
                   </span>
                 </a>
               </Reveal>
             ))}
-          </div>
+          </ul>
+        </Container>
+      </section>
 
-          <dl className="mt-16 grid gap-px overflow-hidden rounded-sm border border-line bg-line md:grid-cols-3">
+      <section className="bg-snow py-20 sm:py-24">
+        <Container>
+          <dl className="grid border-t-2 border-ink md:grid-cols-3">
             {[
               { k: "Time commitment", v: joining.hours },
               { k: "Experience", v: joining.experience },
               { k: "First quarter", v: joining.firstQuarter },
-            ].map((d) => (
-              <div key={d.k} className="bg-surface p-6">
-                <dt className="eyebrow text-purple">{d.k}</dt>
-                <dd className="mt-2 leading-relaxed text-ink/80">{d.v}</dd>
+            ].map((d, i) => (
+              <div key={d.k} className={`border-b border-line py-8 md:border-b-0 md:pr-8 ${i > 0 ? "md:border-l md:pl-8" : ""}`}>
+                <dt className="display text-xl">{d.k}</dt>
+                <dd className="mt-4 text-lg leading-relaxed text-ink/75">{d.v}</dd>
               </div>
             ))}
           </dl>
-        </div>
+        </Container>
       </section>
     </>
   );
