@@ -103,7 +103,7 @@ export default function PhotoGallery({ photos }: { photos: GalleryPhoto[] }) {
                 }}
                 onClick={() => setViewing(i)}
                 aria-label={`View larger: ${photo.alt}`}
-                className="group relative block aspect-[3/2] w-full cursor-zoom-in overflow-hidden bg-ink/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                className="group relative block aspect-[3/2] w-full cursor-zoom-in overflow-hidden rounded-sm bg-mist"
               >
                 <Image
                   src={photo.src}
@@ -126,7 +126,7 @@ export default function PhotoGallery({ photos }: { photos: GalleryPhoto[] }) {
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-controls={gridId}
-            className="inline-block bg-ink text-cream font-label uppercase tracking-[0.14em] text-sm px-7 py-3 hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink transition-colors"
+            className="inline-flex min-h-12 cursor-pointer items-center rounded-sm border border-ink/20 px-6 font-display text-lg font-semibold uppercase tracking-wide text-ink transition-colors hover:border-purple hover:text-purple"
           >
             {open ? "Show fewer" : `Show all ${photos.length} photos`}
           </button>

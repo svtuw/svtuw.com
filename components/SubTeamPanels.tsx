@@ -34,36 +34,37 @@ export default function SubTeamPanels({ teams }: { teams: SubTeam[] }) {
           return (
             <div
               key={team.name}
-              className="border-2 border-ink/30 p-6 text-ink/50"
+              className="rounded-sm border border-line bg-surface p-6"
             >
-              <h3 className="font-display text-2xl uppercase text-accent/60">
+              <h3 className="display text-3xl text-ink">
                 {team.name}
               </h3>
-              {team.description && <p className="mt-2">{team.description}</p>}
+              {team.description && <p className="mt-2 text-ink/70">{team.description}</p>}
             </div>
           );
         }
 
         return (
-          <div key={team.name} className="border-2 border-ink">
+          <div key={team.name} className={`overflow-hidden rounded-sm border bg-surface transition-colors ${isOpen ? "border-purple" : "border-line"}`}>
             <h3>
               <button
                 type="button"
                 onClick={() => toggle(team.name)}
                 aria-expanded={isOpen}
                 aria-controls={panelId}
-                className={`flex w-full items-center justify-between gap-4 p-6 text-left transition-colors ${
-                  isOpen ? "bg-ink text-cream" : "hover:bg-ink hover:text-cream"
-                }`}
+                className="flex w-full cursor-pointer items-center justify-between gap-4 p-6 text-left transition-colors hover:bg-mist"
               >
-                <span className="font-display text-2xl uppercase text-accent">
-                  {team.name}
+                <span>
+                  <span className="display block text-3xl text-ink">{team.name}</span>
+                  <span className="eyebrow mt-1 block text-ink/65">
+                    {team.projects?.length} projects
+                  </span>
                 </span>
                 {/* Rotates rather than swapping glyphs, so the control reads as
                     one object changing state. */}
                 <span
                   aria-hidden="true"
-                  className={`shrink-0 text-2xl leading-none transition-transform duration-300 ${
+                  className={`grid h-10 w-10 shrink-0 place-items-center rounded-full border border-line text-2xl leading-none text-purple transition-transform duration-300 ${
                     isOpen ? "rotate-45" : ""
                   }`}
                 >
@@ -88,20 +89,20 @@ export default function SubTeamPanels({ teams }: { teams: SubTeam[] }) {
               style={{ gridTemplateRows: isOpen ? "1fr" : "0fr" }}
             >
               <div className="min-h-0 overflow-hidden">
-                <div className="border-t-2 border-ink px-6 py-6 space-y-5">
+                <div className="grid gap-x-10 gap-y-6 border-t border-line px-6 py-6 md:grid-cols-2">
                   {team.projects?.map((project) => (
                     <div key={project.name}>
-                      <h4 className="font-label font-bold text-sm uppercase tracking-wide text-ink">
+                      <h4 className="display text-xl text-purple">
                         {project.name}
                       </h4>
-                      <p className="mt-1 text-ink/80 leading-relaxed">
+                      <p className="mt-1 text-[0.95rem] leading-relaxed text-ink/75">
                         {project.description}
                       </p>
                     </div>
                   ))}
 
                   {team.closing && (
-                    <p className="border-t border-ink/20 pt-5 text-ink/85 italic">
+                    <p className="border-t border-line pt-5 text-ink/80 md:col-span-2">
                       {team.closing}
                     </p>
                   )}

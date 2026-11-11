@@ -1,98 +1,234 @@
+import Image from "next/image";
+import Link from "next/link";
 import Hero from "@/components/Hero";
 import StatStrip from "@/components/StatStrip";
-import TeaserCard from "@/components/TeaserCard";
+import SeasonRoute from "@/components/SeasonRoute";
+import SponsorWall from "@/components/SponsorWall";
 import Reveal from "@/components/ScrollReveal";
-import ContactBlock from "@/components/ContactBlock";
-import ScrollFillText from "@/components/ScrollFillText";
-import { heroSlides, statStrip, milestone } from "@/lib/data";
+import { Arrow, ButtonLink, Eyebrow, SectionHeading } from "@/components/ui";
+import {
+  about,
+  carSpecs,
+  cars,
+  milestone,
+  season2026,
+  statStrip,
+} from "@/lib/data";
 import { photos } from "@/lib/photos";
+import { APPLY_PATH, links } from "@/lib/site";
+
+const PATHS = [
+  {
+    eyebrow: "Students",
+    title: "Join the team",
+    body: "No experience required. Mechanical, Electrical and Business are all taking applications.",
+    href: APPLY_PATH,
+    cta: "Apply",
+    photo: photos.pitCrewThree,
+  },
+  {
+    eyebrow: "Companies",
+    title: "Sponsor the car",
+    body: "Your logo travels the length of the country on a car built by the students you want to hire.",
+    href: "/sponsors",
+    cta: "Partner with us",
+    photo: photos.pitSponsorTent,
+  },
+  {
+    eyebrow: "Everyone",
+    title: "Donate",
+    body: "What helps most right now is straightforward: money, and donated materials.",
+    href: links.donate,
+    cta: "Give",
+    photo: photos.wiringCloseup,
+  },
+];
 
 export default function Home() {
   return (
     <>
-      <Hero slides={heroSlides} />
-
+      <Hero />
       <StatStrip items={statStrip} />
 
-      {/* A deliberate pause between the number band and the cards. The band
-          directly above stays exactly as tight as it was — the contrast
-          between that skinny strip and this open stretch is the point, so do
-          not add padding to StatStrip to "balance" them. */}
-      <section className="bg-cream py-20 sm:py-32 lg:py-44">
-        {/* The measure cap lives on the paragraph, not here: `ch` resolves
-            against the element's own font-size, and on this wrapper that is the
-            inherited 16px rather than the quote's own — which silently capped
-            it at 444px instead of the intended measure. Because it is in `ch`
-            it tracks the type down: a smaller quote gets a physically narrower
-            block at the same characters per line, which is the point. */}
-        <div className="mx-auto max-w-5xl px-6 sm:px-8 text-center">
-          {/* The fill is the entrance here, so there is no Reveal wrapper —
-              a block fade plus a word fill would be two animations doing the
-              same job, and the block fade would hide the start of the fill.
-
-              Colour rather than opacity: the dim state is far deeper than the
-              About page's, and colour holds a more even weight down there than
-              a low opacity does. `text-ink/90` stays on the element so the
-              no-JS state is the finished colour — the script only ever dims
-              from that, never toward it. dimColor is that same ink mixed to
-              ~16% against the cream; fillColor is what text-ink/90 already
-              resolves to, so script and stylesheet agree at the end. */}
-          {/* Small, light and tightly led, inside the same large field of
-              space. The scale of this moment comes from the padding on the
-              section, not from the type — a modest quote in a lot of empty
-              cream reads as more considered than a large one filling it.
-              Leading is well under the 1.6 a passage of body copy would want,
-              so the lines bind into one shape rather than reading as separate
-              rows. */}
-          <ScrollFillText
-            className="mx-auto max-w-[34ch] font-light text-lg sm:text-xl lg:text-2xl leading-[1.25] text-ink/90"
-            dimColor="rgb(208, 204, 192)"
-            fillColor="rgb(45, 42, 36)"
-            start="top 78%"
-            end="top 26%"
-          >
-            {milestone}
-          </ScrollFillText>
+      {/* ── Who we are ──────────────────────────────────────────────────── */}
+      <section className="bg-paper py-20 sm:py-28 lg:py-32">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-8 lg:grid-cols-12 lg:gap-16">
+          <Reveal className="lg:col-span-7">
+            <SectionHeading
+              eyebrow="Who we are"
+              title="We build a car to race across the country."
+            />
+            <p className="mt-6 max-w-[62ch] text-lg leading-relaxed text-ink/75">
+              {about.mission}
+            </p>
+            <Link
+              href="/about"
+              className="group mt-8 inline-flex min-h-11 items-center gap-2 font-display text-xl font-semibold uppercase tracking-wide text-purple"
+            >
+              <span className="underline decoration-2 decoration-purple/40 underline-offset-[6px]">
+                Our story
+              </span>
+              <Arrow className="transition-transform group-hover:translate-x-1" />
+            </Link>
+          </Reveal>
+          <Reveal direction="right" className="lg:col-span-5">
+            <div className="relative aspect-[4/5] overflow-hidden">
+              <Image
+                src={photos.onCampusGrass.src}
+                alt={photos.onCampusGrass.alt}
+                fill
+                sizes="(min-width: 1024px) 40vw, 100vw"
+                className="object-cover"
+                style={{ objectPosition: photos.onCampusGrass.position }}
+              />
+                          </div>
+          </Reveal>
         </div>
       </section>
 
-      <section className="bg-cream pb-20 sm:pb-28">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      {/* ── The 2026 season ─────────────────────────────────────────────── */}
+      <section className="bg-mist py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-8">
           <Reveal>
-            <h2 className="font-display text-4xl sm:text-5xl uppercase text-center mb-10">
-              Where To Next
-            </h2>
+            <SectionHeading
+              eyebrow={season2026.event}
+              title={
+                <>
+                  <span className="text-purple">#1 American SOV team.</span>{" "}
+                  4th in the class overall.
+                </>
+              }
+              lede={milestone}
+            />
           </Reveal>
-          <div className="grid sm:grid-cols-3 gap-4 sm:gap-6">
-            <Reveal direction="up" delay={0}>
-              <TeaserCard
-                href="/about"
-                title="About"
-                description="Who we are, what we're building, and why."
-                photo={photos.onCampusGrass}
-              />
+          <Reveal className="mt-14">
+            <SeasonRoute />
+          </Reveal>
+          <Reveal className="mt-12">
+            <p className="border-l-4 border-purple bg-surface px-5 py-5 sm:px-7 text-lg sm:text-xl font-medium leading-snug text-ink max-w-4xl">
+              {season2026.onlyAmerican}
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ── Meet Sakura ─────────────────────────────────────────────────── */}
+      <section className="relative overflow-hidden bg-charcoal text-white">
+        <div className="grid lg:grid-cols-2">
+          <div className="relative aspect-[4/3] lg:aspect-auto lg:min-h-[640px]">
+            <Image
+              src={photos.headOnCockpit.src}
+              alt={photos.headOnCockpit.alt}
+              fill
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="object-cover"
+              style={{ objectPosition: photos.headOnCockpit.position }}
+            />
+          </div>
+          <div className="grid-lines-dark px-4 py-16 sm:px-8 sm:py-20 lg:px-16 lg:py-24">
+            <Reveal>
+              <Eyebrow tone="dark">The 2026 car · #{cars.sakura.number}</Eyebrow>
+              <h2 className="display mt-4 text-7xl sm:text-8xl lg:text-9xl">
+                {cars.sakura.name}
+              </h2>
+              <p className="mt-6 max-w-[56ch] text-lg leading-relaxed text-white/75">
+                Named for the cherry blossoms at UW, and the first car this team
+                has built from the ground up.
+              </p>
             </Reveal>
-            <Reveal direction="up" delay={0.1}>
-              <TeaserCard
-                href="/team"
-                title="Team"
-                description="Roughly fifty students, three subteams, one car."
-                photo={photos.teammatesGoofing}
-              />
-            </Reveal>
-            <Reveal direction="up" delay={0.2}>
-              <TeaserCard
-                href="/sponsors"
-                title="Sponsors"
-                description="Put your name on the car."
-                photo={photos.pitSponsorTent}
-              />
+            <Reveal>
+              <dl className="mt-10 grid grid-cols-2 gap-px bg-white/10">
+                {carSpecs.slice(0, 4).map((s) => (
+                  <div key={s.label} className="bg-charcoal px-4 py-5 sm:px-5">
+                    <dt className="eyebrow text-white/60">{s.label}</dt>
+                    <dd className="display mt-2 text-4xl sm:text-5xl tabular-nums text-lilac">
+                      {s.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              <ButtonLink href="/cars" variant="on-dark" className="mt-10">
+                Full specifications
+              </ButtonLink>
             </Reveal>
           </div>
         </div>
       </section>
 
-      <ContactBlock />
+      {/* ── Get involved ────────────────────────────────────────────────── */}
+      <section className="bg-mist py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-8">
+          <Reveal>
+            <SectionHeading eyebrow="Get involved" title="Help us cross the finish line." />
+          </Reveal>
+          <div className="mt-12 grid gap-5 md:grid-cols-3">
+            {PATHS.map((p, i) => {
+              const ext = p.href.startsWith("http");
+              const Card = (
+                <>
+                  <div className="relative aspect-[16/10] overflow-hidden">
+                    <Image
+                      src={p.photo.src}
+                      alt=""
+                      fill
+                      sizes="(min-width: 768px) 33vw, 100vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                      style={{ objectPosition: p.photo.position }}
+                    />
+                  </div>
+                  <div className="flex flex-1 flex-col p-6 sm:p-7">
+                    <p className="eyebrow text-purple">{p.eyebrow}</p>
+                    <h3 className="display mt-2 text-4xl text-ink">{p.title}</h3>
+                    <p className="mt-3 flex-1 leading-relaxed text-ink/70">{p.body}</p>
+                    <span className="mt-6 inline-flex items-center gap-2 font-display text-lg font-semibold uppercase tracking-wide text-purple">
+                      {p.cta}
+                      <Arrow className="transition-transform group-hover:translate-x-1" />
+                    </span>
+                  </div>
+                </>
+              );
+              const cls =
+                "group flex h-full flex-col overflow-hidden rounded-sm bg-surface shadow-[0_1px_0_rgb(28_21_38/0.06)] ring-1 ring-ink/5 transition-shadow duration-300 hover:shadow-[0_18px_40px_-18px_rgb(75_46_131/0.45)]";
+              return (
+                <Reveal key={p.title} delay={i * 0.08}>
+                  {ext ? (
+                    <a href={p.href} target="_blank" rel="noopener noreferrer" className={cls}>
+                      {Card}
+                    </a>
+                  ) : (
+                    <Link href={p.href} className={cls}>
+                      {Card}
+                    </Link>
+                  )}
+                </Reveal>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Partners ────────────────────────────────────────────────────── */}
+      <section className="bg-charcoal py-20 sm:py-28 text-white">
+        <div className="mx-auto max-w-7xl px-4 sm:px-8">
+          <Reveal>
+            <SectionHeading
+              tone="dark"
+              align="center"
+              eyebrow="Our partners"
+              title="The people who got us here."
+              lede="When the car needed a trailer to haul it cross-country, or funding fell short, the community stepped up every time."
+            />
+          </Reveal>
+          <Reveal className="mt-16">
+            <SponsorWall />
+          </Reveal>
+          <div className="mt-16 text-center">
+            <ButtonLink href="/sponsors" variant="ghost-dark">
+              Become a sponsor
+            </ButtonLink>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

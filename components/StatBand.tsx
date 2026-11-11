@@ -1,8 +1,8 @@
 import type { BigNumber } from "@/lib/data";
 
 /**
- * The verified-numbers band. One number per cell, large type, label beneath.
- * Groups are a legibility device only — every figure carries equal authority.
+ * The verified-numbers band. Groups are a legibility device only; every figure
+ * carries equal authority.
  */
 export default function StatBand({
   groups,
@@ -10,23 +10,21 @@ export default function StatBand({
   groups: { group: string; items: BigNumber[] }[];
 }) {
   return (
-    <div className="space-y-12">
+    <div className="space-y-14">
       {groups.map((g) => (
         <div key={g.group}>
-          <h3 className="font-label font-light text-xs uppercase tracking-[0.3em] text-accent-light mb-6">
-            {g.group}
-          </h3>
-          {/* Values are set with tabular figures so the columns line up even
-              though the strings differ wildly in length (58:41:43 vs 3). */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-px bg-cream/15">
+          <h3 className="eyebrow mb-5 text-purple">{g.group}</h3>
+          <div
+            className={`grid grid-cols-2 gap-px overflow-hidden rounded-sm border border-line bg-line ${
+              g.items.length % 4 === 0 ? "lg:grid-cols-4" : "sm:grid-cols-3 lg:grid-cols-5"
+            }`}
+          >
             {g.items.map((item) => (
-              <div key={item.label} className="bg-ink px-4 py-6">
-                <div className="font-display text-3xl sm:text-4xl text-cream tabular-nums leading-none">
+              <div key={item.label} className="bg-surface px-4 py-6 sm:px-5">
+                <div className="display text-4xl tabular-nums text-ink sm:text-5xl">
                   {item.value}
                 </div>
-                <div className="mt-2 font-label font-light text-xs uppercase tracking-wider text-cream/60 leading-snug">
-                  {item.label}
-                </div>
+                <div className="eyebrow mt-2 leading-snug text-ink/65">{item.label}</div>
               </div>
             ))}
           </div>

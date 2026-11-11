@@ -57,14 +57,14 @@ export const sovClaim = {
 };
 
 export const statStrip = [
-  { value: "4th", label: "SOV class · ASC 2026" },
-  { value: "#1", label: "American SOV team" },
+  { value: "#1", label: "American SOV team · ASC 2026" },
+  { value: "4th", label: "SOV class overall" },
   { value: "1,749.4", label: "Official race miles" },
   { value: "~50", label: "Students" },
 ];
 
 export const milestone =
-  "At the 2026 American Solar Challenge we finished 4th in the Single-Occupant Vehicle class and were the top American team, covering 1,749.4 official miles from Minneapolis to Amarillo. We were the only American SOV team to complete the entire base route.";
+  "At the 2026 American Solar Challenge we were the top American team in the Single-Occupant Vehicle class, finishing 4th in the class and covering 1,749.4 official miles from Minneapolis to Amarillo. We were the only American SOV team to complete the entire base route.";
 
 export type TimelineEntry = {
   year: string;
@@ -93,7 +93,7 @@ export const timeline: TimelineEntry[] = [
     year: "2026",
     title: "Sakura, and a country to cross",
     description:
-      "Sakura, the team's first ground-up build, races the Formula Sun Grand Prix and then the American Solar Challenge, finishing 4th in the SOV class and top American team in the class.",
+      "Sakura, the team's first ground-up build, races the Formula Sun Grand Prix and then the American Solar Challenge, finishing as the top American team in the SOV class, and 4th overall in it.",
   },
 ];
 
@@ -257,7 +257,7 @@ export const spotlightCards: SpotlightCard[] = [
   {
     title: "Leadership",
     description:
-      "Mechanical, Electrical and Business leads, plus a project manager, each serve a one-year term running real deadlines and real people.",
+      "Students run the team: leads own real deadlines and real people, from the shop floor to the sponsor pitch.",
     photo: "soloWalkTrack",
   },
   {
@@ -269,7 +269,7 @@ export const spotlightCards: SpotlightCard[] = [
   {
     title: "Where People Go Next",
     description:
-      "Alumni have gone on to Blue Origin, Boeing, Tesla, Hendrick Motorsports, Archer and Alaska Airlines.",
+      "Alumni have gone on to Blue Origin, SpaceX, Boeing, Tesla, Hendrick Motorsports, Archer and Alaska Airlines.",
     photo: "pitSponsorTent",
   },
   {
@@ -300,6 +300,7 @@ export const joining = {
 /** Published as a plain list. Order as supplied. */
 export const alumniEmployers = [
   "Blue Origin",
+  "SpaceX",
   "Boeing",
   "Tesla",
   "T-Mobile",
@@ -327,10 +328,10 @@ export type LeadershipMember = {
  * reinstate one without a name from leadership.
  */
 export const leadership: LeadershipMember[] = [
-  { name: "Hailin Truman", role: "Founder & President" },
-  { name: "Grant Gallagher", role: "Mechanical Lead" },
-  { name: "Nikhil Garg", role: "Electrical Lead" },
-  { name: "Owen Kuwayti", role: "Battery Lead & Admin Lead" },
+  { name: "Rudy Heredia-Jantz", role: "President" },
+  { name: "Elijah Yan", role: "Mechanical Lead" },
+  { name: "Richie Nadolny", role: "Electrical Lead" },
+  { name: "Caoilin Krathaus", role: "Admin Lead" },
   { name: "Izzy Lavoie", role: "Business Lead" },
 ];
 
@@ -338,7 +339,7 @@ export const cars = {
   sakura: {
     name: "Sakura",
     number: "86",
-    result: `2026 American Solar Challenge · 4th in SOV class · ${sovClaim.short}`,
+    result: `${sovClaim.short} · 4th in SOV class · 2026 American Solar Challenge`,
     /** Why the name, and why the car exists in the shape it does. */
     description:
       "Sakura is named for the cherry blossoms at UW, and it is the first car this team has built from the ground up. A rule change lifting the allowed solar array area from 4 m² to 6 m² forced a full redesign, and the answer was a three-wheeled bullet body carrying 386 cells over a carbon sandwich chassis. It was powered on for the first time the day before it was trailered to the Formula Sun Grand Prix, then drove more than 2,500 miles across two competitions without a single major failure.",
@@ -365,23 +366,23 @@ export const carSpecs: SpecCallout[] = [
     label: "Solar Array",
     value: "386 cells",
     detail:
-      "386 Maxeon cells at 25.6% efficiency across 6 m², assembled by students, peaking at 1,540 W. The array tilts to chase a low sun.",
+      "386 Maxeon cells across 6 m², assembled by students, peaking at 1,540 W. The array tilts to chase a low sun.",
   },
   {
     label: "Battery",
     value: "5.25 kWh",
     detail:
-      "A 36S9P pack of Samsung 45T lithium-ion cells, about 50 lb, running 96V to 151V. Enough to power an average toaster for about 5 hours.",
+      "A lithium-ion pack of about 50 lb. Enough to power an average toaster for about 5 hours.",
   },
   {
     label: "Motor",
     value: "5 kW",
     detail:
-      "A Mitsuba hub motor rated at 2 kW and peaking at 5 kW, driven by a KLS 8080N controller. Highway capable at 65 mph.",
+      "A Mitsuba hub motor rated at 2 kW and peaking at 5 kW, driven by a KLS 8080N controller. Highway capable at 75 mph.",
   },
   {
     label: "Body",
-    value: "0.079 CdA",
+    value: "3 wheels",
     detail:
       "A three-wheeled bullet body developed over multiple CFD iterations, on a carbon sandwich panel chassis with a steel roll cage.",
   },
@@ -403,7 +404,6 @@ export const sakuraSpecs: SpecGroup[] = [
     group: "Solar Array",
     rows: [
       { label: "Cells", value: "386 Maxeon" },
-      { label: "Cell efficiency", value: "25.6%" },
       { label: "Array area", value: "6 m²" },
       { label: "Peak power", value: "1,540 W" },
       { label: "Strings / MPPTs", value: "4 / 4" },
@@ -413,13 +413,11 @@ export const sakuraSpecs: SpecGroup[] = [
   {
     group: "Battery & Electrical",
     rows: [
-      { label: "Chemistry", value: "Lithium ion, Samsung 45T" },
+      { label: "Chemistry", value: "Lithium ion" },
       { label: "Capacity", value: "5.25 kWh" },
-      { label: "Voltage", value: "96V – 151V" },
-      { label: "Configuration", value: "36S9P" },
       { label: "Pack mass", value: "~50 lb" },
       { label: "BMS", value: "Custom, designed in house" },
-      { label: "Telemetry", value: "90+ readings, one CAN frame per second" },
+      { label: "Low-voltage system", value: "Fully custom, designed in house" },
     ],
   },
   {
@@ -434,7 +432,6 @@ export const sakuraSpecs: SpecGroup[] = [
   {
     group: "Aerodynamics & Body",
     rows: [
-      { label: "Drag (CdA)", value: "0.079" },
       { label: "Wheels", value: "3" },
       { label: "Body", value: "Bullet shape, multiple CFD iterations" },
       { label: "Chassis", value: "Carbon sandwich panel" },
@@ -453,34 +450,22 @@ export const sakuraSpecs: SpecGroup[] = [
     ],
   },
   {
-    group: "Suspension, Steering & Brakes",
+    group: "Suspension & Brakes",
     rows: [
       { label: "Front", value: "Double wishbone" },
       { label: "Rear", value: "Swing arm" },
-      { label: "Steering", value: "Manual, 14.9 m turning radius" },
-      { label: "Brakes", value: "Hydraulic, regenerative as redundancy" },
-      { label: "Tires", value: "Bridgestone Ecopia" },
-      { label: "Rolling resistance", value: "0.0065" },
+      { label: "Brakes", value: "Regenerative, hydraulic for redundancy" },
+      { label: "Tires", value: "Bridgestone Enliten" },
     ],
   },
   {
     group: "Performance",
     rows: [
-      { label: "Top speed", value: "65 mph, highway capable" },
+      { label: "Top speed", value: "75 mph, highway capable" },
       { label: "Race average", value: "30 mph across both competitions" },
       { label: "Range, battery only", value: "178 miles" },
       { label: "Range, clear day", value: "466 miles" },
       { label: "Efficiency", value: "29.8 miles per kWh" },
-    ],
-  },
-  {
-    group: "Cockpit",
-    rows: [
-      { label: "Vision", value: "Front window, plus a backup camera on a cockpit display" },
-      { label: "Displays", value: "Steering wheel mounted, side dashboard for power on" },
-      { label: "Cooling", value: "One cooling hole and a driver fan" },
-      { label: "Egress", value: "4.2 seconds" },
-      { label: "Comms", value: "Baofeng UV-5G radio to the caravan" },
     ],
   },
 ];
@@ -496,18 +481,6 @@ export const build = {
   /** The unqualified "everything in house" claim was never true. This replaces it. */
   headline:
     "Every system on this car is designed by students, and most of it is built by them too.",
-  inHouse: [
-    "All design work",
-    "The chassis",
-    "All wiring",
-    "Solar array assembly",
-  ],
-  outsourced: [
-    "The aeroshell",
-    "Suspension parts",
-    "PCB fabrication — every board is student-designed, then manufactured externally",
-  ],
-  purchased: ["Solar cells"],
   software: ["SolidWorks", "KiCad", "Saturn PCB"],
   facilities: ["UW Mechanical Shop", "UW composites shop"],
   boards:
@@ -527,7 +500,7 @@ export const season2026 = {
   className: "Single Occupant Vehicle",
   route: "Minneapolis to Amarillo, down the Great River Road and Route 66",
   place: "4th",
-  headline: `4th in the SOV class, and ${sovClaim.long}`,
+  headline: `The #1 American team in the SOV class, and 4th overall`,
   official: [
     { label: "Official miles", value: "1,749.4" },
     { label: "Official time", value: "58:41:43" },
@@ -565,16 +538,6 @@ export const raceStory = {
     title: "Then it just kept going",
     body: "The car was powered on for the first time the day before it was trailered to the Formula Sun Grand Prix. It then drove over 2,500 miles across FSGP and ASC combined and completed both competitions without a single major failure.",
   },
-  improvements: [
-    "Fewer electrical faults. The 2025 car would shut off whenever the horn was used.",
-    "Onto the track on time. In 2025 the team was held up in scrutineering and only got a few laps on day one.",
-    "A battery 50% larger than the 2025 car's.",
-    "An array producing about 70% more energy than the 2025 car's.",
-  ],
-  nextSeason: [
-    "A major crack in the carbon fiber chassis near the suspension is being repaired. ASC road conditions were far worse than anticipated and stressed the chassis.",
-    "The electrical system is being rebuilt from the ground up to improve efficiency, increase motor performance, and expand car control.",
-  ],
 };
 
 export type BigNumber = { value: string; label: string };
@@ -590,8 +553,8 @@ export const bigNumbers: { group: string; items: BigNumber[] }[] = [
   {
     group: "The Season",
     items: [
-      { value: "4th", label: "SOV class, ASC 2026" },
-      { value: "#1", label: "American SOV team" },
+      { value: "#1", label: "American SOV team, ASC 2026" },
+      { value: "4th", label: "SOV class overall" },
       { value: "1,749.4", label: "Official race miles" },
       { value: "58:41:43", label: "Official time" },
       { value: "30.1", label: "Average mph" },
@@ -605,14 +568,9 @@ export const bigNumbers: { group: string; items: BigNumber[] }[] = [
     items: [
       { value: "386", label: "Solar cells" },
       { value: "1,540", label: "Watts peak solar" },
-      { value: "25.6%", label: "Cell efficiency" },
       { value: "5.25", label: "kWh battery" },
       { value: "460", label: "Pounds" },
       { value: "178", label: "Miles on battery alone" },
-      { value: "466", label: "Miles on a clear day" },
-      { value: "29.8", label: "Miles per kWh" },
-      { value: "90+", label: "Telemetry readings" },
-      { value: "4.2", label: "Seconds to egress" },
     ],
   },
   {
@@ -646,7 +604,7 @@ export const race = {
  */
 export const sponsors = {
   whyPartner:
-    "Your logo travels the length of the country on a car built by the students you want to hire. In 2026 that was 1,749.4 official race miles from Minneapolis to Amarillo, finishing 4th in the SOV class and top American team in it.",
+    "Your logo travels the length of the country on a car built by the students you want to hire. In 2026 that was 1,749.4 official race miles from Minneapolis to Amarillo, finishing as the top American team in the SOV class.",
   /**
    * What partnering includes. Deliberately NOT attached to dollar tiers: the
    * tier structure is not finalized, so these read as what every partner gets.

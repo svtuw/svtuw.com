@@ -1,26 +1,28 @@
 import type { Metadata, Viewport } from "next";
-import { Anton, Inter, Poppins } from "next/font/google";
+import { Barlow_Condensed, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { TEAM_NAME, UNIVERSITY } from "@/lib/site";
 
-const anton = Anton({
-  variable: "--font-anton",
-  weight: "400",
+// Condensed, athletic display face for headlines and big numbers.
+const barlowCondensed = Barlow_Condensed({
+  variable: "--font-barlow-condensed",
+  weight: ["600", "700"],
+  style: ["normal", "italic"],
   subsets: ["latin"],
 });
 
+// Variable — one file covers every body weight.
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
 });
 
-// Rounded geometric sans for labels and supporting text — lighter and softer
-// than Anton, which stays reserved for display-scale headlines.
-const poppins = Poppins({
-  variable: "--font-poppins",
-  weight: ["300", "400"],
+// Telemetry-style labels and data readouts.
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
+  weight: ["400", "500"],
   subsets: ["latin"],
 });
 
@@ -29,12 +31,12 @@ export const metadata: Metadata = {
     default: `${TEAM_NAME} — ${UNIVERSITY}`,
     template: `%s — ${TEAM_NAME}`,
   },
-  description: `${TEAM_NAME} is a student team at the ${UNIVERSITY} that designs, builds, and races a solar car. In 2026 we finished 4th in the SOV class at the American Solar Challenge, the top American team in the class.`,
+  description: `${TEAM_NAME} is a student team at the ${UNIVERSITY} that designs, builds, and races a solar car. In 2026 we were the top American team in the SOV class at the American Solar Challenge, finishing 4th in the class.`,
 };
 
 export const viewport: Viewport = {
   viewportFit: "cover",
-  themeColor: "#f3efe2",
+  themeColor: "#fafafa",
 };
 
 export default function RootLayout({
@@ -46,15 +48,19 @@ export default function RootLayout({
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${anton.variable} ${inter.variable} ${poppins.variable} h-full antialiased`}
+      className={`${barlowCondensed.variable} ${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      {/* `relative` anchors Nav's top-of-page backdrop strip. No `bg-cream`
-          here on purpose: an in-flow block background paints above negative
-          z-index descendants, which would hide that strip. The cream canvas
-          comes from `html` in globals.css instead. */}
-      <body className="relative min-h-full flex flex-col text-ink">
+      <body className="min-h-full flex flex-col text-ink">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-purple focus:px-4 focus:py-2 focus:text-white focus:font-semibold"
+        >
+          Skip to content
+        </a>
         <Nav />
-        <main className="flex-1">{children}</main>
+        <main id="main" className="flex-1">
+          {children}
+        </main>
         <Footer />
       </body>
     </html>

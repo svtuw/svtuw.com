@@ -298,7 +298,7 @@ export default function GalleryLightbox({
               aria-hidden="true"
               className="h-7 w-7 animate-spin rounded-full border-2 border-cream/25 border-t-cream/80 motion-reduce:hidden"
             />
-            <span className="hidden font-label text-xs uppercase tracking-[0.2em] text-cream/70 motion-reduce:block">
+            <span className="hidden eyebrow text-cream/70 motion-reduce:block">
               Loading
             </span>
             <span className="sr-only" role="status">

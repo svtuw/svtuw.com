@@ -1,47 +1,29 @@
-"use client";
-
-import { useState } from "react";
 import type { TimelineEntry } from "@/lib/data";
 
+/**
+ * Every entry visible at once. The old year-tab version hid all but one entry
+ * behind a click, for a timeline only three items long.
+ */
 export default function Timeline({ entries }: { entries: TimelineEntry[] }) {
-  const [active, setActive] = useState(0);
-  const current = entries[active];
-
   return (
-    <div>
-      <div className="flex items-center justify-center gap-2 sm:gap-4 overflow-x-auto pb-4">
-        <span className="font-label font-light text-xs uppercase tracking-widest text-ink/40 shrink-0">
-          Start
-        </span>
-        {entries.map((entry, i) => (
-          <div key={entry.year} className="flex items-center gap-2 sm:gap-4 shrink-0">
-            <span className="text-ink/30">&mdash;</span>
-            <button
-              type="button"
-              onClick={() => setActive(i)}
-              aria-pressed={active === i}
-              className={`font-display text-xl sm:text-2xl tracking-wide px-3 py-1 border-2 transition-colors ${
-                active === i
-                  ? "bg-accent border-accent text-cream"
-                  : "border-transparent text-ink/50 hover:text-ink"
-              }`}
-            >
-              {entry.year}
-            </button>
-          </div>
-        ))}
-        <span className="text-ink/30">&mdash;</span>
-        <span className="font-label font-light text-xs uppercase tracking-widest text-ink/40 shrink-0">
-          Now
-        </span>
-      </div>
-
-      <div key={current.year} className="mt-8 text-center max-w-2xl mx-auto">
-        <h3 className="font-display text-3xl sm:text-4xl uppercase text-accent">
-          {current.title}
-        </h3>
-        <p className="mt-3 text-lg text-ink/80">{current.description}</p>
-      </div>
-    </div>
+    <ol className="relative grid gap-10 md:grid-cols-3 md:gap-8">
+      <span
+        aria-hidden="true"
+        className="absolute left-[7px] top-2 bottom-2 w-px bg-line md:left-0 md:right-0 md:top-[7px] md:bottom-auto md:h-px md:w-auto"
+      />
+      {entries.map((entry, i) => (
+        <li key={entry.year} className="relative pl-10 md:pl-0 md:pt-10">
+          <span
+            aria-hidden="true"
+            className={`absolute left-0 top-0.5 h-[15px] w-[15px] rounded-full border-2 border-purple ${
+              i === entries.length - 1 ? "bg-purple" : "bg-paper"
+            }`}
+          />
+          <p className="display text-5xl tabular-nums text-purple">{entry.year}</p>
+          <h3 className="display mt-2 text-2xl text-ink">{entry.title}</h3>
+          <p className="mt-3 leading-relaxed text-ink/70">{entry.description}</p>
+        </li>
+      ))}
+    </ol>
   );
 }

@@ -1,18 +1,12 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import Image from "next/image";
 import PageHeader from "@/components/PageHeader";
 import Reveal from "@/components/ScrollReveal";
 import Timeline from "@/components/Timeline";
 import StatBand from "@/components/StatBand";
-import {
-  about,
-  bigNumbers,
-  race,
-  raceStory,
-  season2026,
-  timeline,
-} from "@/lib/data";
+import SeasonRoute from "@/components/SeasonRoute";
+import { ButtonLink, Eyebrow, SectionHeading } from "@/components/ui";
+import { about, bigNumbers, race, raceStory, season2026, timeline } from "@/lib/data";
 import { photos } from "@/lib/photos";
 import { APPLY_PATH, TEAM_NAME } from "@/lib/site";
 
@@ -25,254 +19,179 @@ export default function AboutPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Who We Are"
+        eyebrow="Who we are"
         title="About"
-        subtitle="A student engineering collective built around one car and one deadline."
+        subtitle="A student engineering team built around one car and one deadline."
+        photo={photos.onCampusGrass}
       />
 
-      <section className="bg-cream py-16 sm:py-24">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8 grid md:grid-cols-2 gap-10 items-center">
-          <Reveal direction="left">
-            <div className="relative aspect-[3/2]">
-              <Image
-                src={photos.onCampusGrass.src}
-                alt={photos.onCampusGrass.alt}
-                fill
-                sizes="(min-width: 768px) 50vw, 100vw"
-                className="object-cover"
-                style={{ objectPosition: photos.onCampusGrass.position }}
-              />
-            </div>
-          </Reveal>
-          <Reveal direction="right">
-            <h2 className="font-display text-3xl sm:text-4xl uppercase text-accent mb-4">
-              Our Mission
+      {/* ── Mission ─────────────────────────────────────────────────────── */}
+      <section className="bg-paper py-20 sm:py-28">
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-8 lg:grid-cols-12 lg:gap-16">
+          <Reveal className="lg:col-span-4">
+            <Eyebrow>Our mission</Eyebrow>
+            <h2 className="display mt-4 text-4xl text-ink sm:text-5xl">
+              Something bigger than ourselves.
             </h2>
-            <p className="text-lg text-ink/85">{about.mission}</p>
+          </Reveal>
+          <Reveal className="lg:col-span-8">
+            <p className="text-xl leading-relaxed text-ink/80 sm:text-2xl sm:leading-relaxed">
+              {about.mission}
+            </p>
           </Reveal>
         </div>
       </section>
 
-      <section className="bg-ink text-cream py-16 sm:py-24">
-        <Reveal className="mx-auto max-w-3xl px-5 sm:px-8 text-center">
-          <h2 className="font-display text-3xl sm:text-4xl uppercase text-accent-light mb-4">
-            Why Solar
-          </h2>
-          {about.whySolar.map((paragraph, i) => (
-            <p key={i} className={`text-xl sm:text-2xl${i > 0 ? " mt-6" : ""}`}>
-              {paragraph}
-            </p>
-          ))}
-        </Reveal>
-      </section>
-
-      <section className="bg-cream py-16 sm:py-24">
-        <Reveal className="mx-auto max-w-3xl px-5 sm:px-8 text-center">
-          <h2 className="font-display text-3xl sm:text-4xl uppercase text-accent mb-4">
-            What Makes Us Different
-          </h2>
-          <p className="text-lg text-ink/85">{about.whatMakesUsDifferent}</p>
-        </Reveal>
-      </section>
-
-      {/* ── 2026 season ───────────────────────────────────────────────────── */}
-      <section className="bg-accent text-cream py-16 sm:py-24">
-        <div className="mx-auto max-w-5xl px-5 sm:px-8">
+      {/* ── Why solar / What makes us different ─────────────────────────── */}
+      <section className="border-y border-line bg-surface py-20 sm:py-28">
+        <div className="mx-auto grid max-w-7xl gap-16 px-4 sm:px-8 lg:grid-cols-2">
           <Reveal>
-            <p className="font-label font-light text-xs uppercase tracking-[0.3em] text-cream/70 mb-3">
-              {season2026.event}
-            </p>
-            <h2 className="font-display text-4xl sm:text-6xl uppercase leading-[0.9] mb-4">
-              {season2026.headline}
+            <Eyebrow>Why solar</Eyebrow>
+            <h2 className="display mt-4 text-4xl text-ink sm:text-5xl">
+              The hardest version of the problem.
             </h2>
-            <p className="text-cream/90 max-w-2xl">
-              {season2026.route}. {season2026.field}
-            </p>
-          </Reveal>
-
-          <Reveal>
-            <div className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-px bg-cream/25">
-              {season2026.official.map((stat) => (
-                <div key={stat.label} className="bg-accent px-5 py-6 text-center">
-                  <div className="font-display text-3xl sm:text-4xl tabular-nums leading-none">
-                    {stat.value}
-                  </div>
-                  <div className="mt-2 font-label font-light text-xs uppercase tracking-widest text-cream/70">
-                    {stat.label}
-                  </div>
-                </div>
-              ))}
-            </div>
-            <p className="mt-3 text-cream/70 text-sm">{season2026.milesNote}</p>
-          </Reveal>
-
-          <div className="mt-12 grid md:grid-cols-2 gap-10">
-            <Reveal direction="left">
-              <h3 className="font-label uppercase tracking-[0.2em] text-xs text-cream/70 mb-4">
-                Stage by stage
-              </h3>
-              <ul className="border-t border-cream/25">
-                {season2026.stages.map((s) => (
-                  <li
-                    key={s.stage}
-                    className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-cream/25 py-3"
-                  >
-                    <span className="font-display text-lg uppercase">
-                      {s.stage}
-                      {s.place && (
-                        <span className="ml-3 font-label text-sm tracking-widest text-cream/70">
-                          {s.place}
-                        </span>
-                      )}
-                    </span>
-                    <span className="text-cream/90 tabular-nums">
-                      {s.miles}
-                      {/* /70, not /60: cream at 60% over the purple measures
-                          4.32:1, under the 4.5:1 this 16px text needs. It
-                          cleared when the accent was red. 70% gives 5.30:1 and
-                          matches the stage place beside it. */}
-                      {s.note && (
-                        <span className="text-cream/70"> · {s.note}</span>
-                      )}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-
-            <Reveal direction="right">
-              <h3 className="font-label uppercase tracking-[0.2em] text-xs text-cream/70 mb-4">
-                Ahead of us
-              </h3>
-              <ul className="border-t border-cream/25 mb-8">
-                {season2026.ahead.map((team) => (
-                  <li key={team} className="border-b border-cream/25 py-3">
-                    {team}
-                  </li>
-                ))}
-              </ul>
-              <p className="text-lg font-medium">{season2026.onlyAmerican}</p>
-              <p className="mt-4 text-cream/80 text-sm">
-                {season2026.qualifier}
-              </p>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* ── The race story ────────────────────────────────────────────────── */}
-      <section className="bg-cream py-16 sm:py-24">
-        <div className="mx-auto max-w-3xl px-5 sm:px-8">
-          <Reveal>
-            <h2 className="font-display text-3xl sm:text-5xl uppercase text-accent mb-10">
-              How It Actually Went
-            </h2>
-          </Reveal>
-
-          <Reveal>
-            <h3 className="font-display text-2xl sm:text-3xl uppercase mb-4">
-              {raceStory.crisis.title}
-            </h3>
-            {raceStory.crisis.body.split("\n\n").map((para) => (
-              <p key={para.slice(0, 24)} className="text-lg text-ink/85 mb-4">
-                {para}
+            {about.whySolar.map((p, i) => (
+              <p key={i} className="mt-5 text-lg leading-relaxed text-ink/75">
+                {p}
               </p>
             ))}
           </Reveal>
-
           <Reveal>
-            <h3 className="font-display text-2xl sm:text-3xl uppercase mt-12 mb-4">
-              {raceStory.reliability.title}
-            </h3>
-            <p className="text-lg text-ink/85">{raceStory.reliability.body}</p>
+            <Eyebrow>What makes us different</Eyebrow>
+            <h2 className="display mt-4 text-4xl text-ink sm:text-5xl">
+              Eleven months to a first car.
+            </h2>
+            <p className="mt-5 text-lg leading-relaxed text-ink/75">
+              {about.whatMakesUsDifferent}
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ── 2026 season ─────────────────────────────────────────────────── */}
+      <section className="bg-mist py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-8">
+          <Reveal>
+            <SectionHeading eyebrow={season2026.event} title={season2026.headline} />
           </Reveal>
 
-          <div className="mt-14 grid sm:grid-cols-2 gap-10">
-            <Reveal direction="left">
-              <h3 className="font-label uppercase tracking-[0.2em] text-xs text-accent mb-4">
-                Better than last year
-              </h3>
-              <ul className="space-y-3 text-ink/85">
-                {raceStory.improvements.map((line) => (
-                  <li key={line} className="border-l-2 border-ink/20 pl-4">
-                    {line}
+          <Reveal className="mt-12">
+            <dl className="grid gap-px overflow-hidden rounded-sm border border-line bg-line sm:grid-cols-3">
+              {season2026.official.map((stat) => (
+                <div key={stat.label} className="bg-surface px-6 py-6">
+                  <dt className="eyebrow text-ink/65">{stat.label}</dt>
+                  <dd className="display mt-2 text-5xl tabular-nums text-purple">{stat.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </Reveal>
+
+          <Reveal className="mt-14">
+            <SeasonRoute />
+          </Reveal>
+
+          <div className="mt-14 grid gap-10 md:grid-cols-2">
+            <Reveal>
+              <h3 className="eyebrow mb-4 text-purple">Ahead of us in SOV</h3>
+              <ol className="border-t border-line">
+                {season2026.ahead.map((team, i) => (
+                  <li key={team} className="flex items-baseline gap-4 border-b border-line py-3">
+                    <span className="display w-8 text-2xl text-ink/65 tabular-nums">{i + 1}</span>
+                    <span className="text-ink">{team}</span>
                   </li>
                 ))}
-              </ul>
+                <li className="flex items-baseline gap-4 border-b border-line py-3">
+                  <span className="display w-8 text-2xl text-purple tabular-nums">4</span>
+                  <span className="font-semibold text-purple">{TEAM_NAME}</span>
+                </li>
+              </ol>
             </Reveal>
-            <Reveal direction="right">
-              <h3 className="font-label uppercase tracking-[0.2em] text-xs text-accent mb-4">
-                Being fixed for next season
-              </h3>
-              <ul className="space-y-3 text-ink/85">
-                {raceStory.nextSeason.map((line) => (
-                  <li key={line} className="border-l-2 border-ink/20 pl-4">
-                    {line}
-                  </li>
-                ))}
-              </ul>
+            <Reveal>
+              <p className="border-l-4 border-purple bg-surface px-5 py-5 text-lg font-medium leading-snug text-ink">
+                {season2026.onlyAmerican}
+              </p>
+              <p className="mt-5 leading-relaxed text-ink/70">{season2026.field}</p>
+              <p className="mt-4 leading-relaxed text-ink/70">{season2026.qualifier}</p>
             </Reveal>
           </div>
         </div>
       </section>
 
-      {/* ── The numbers ───────────────────────────────────────────────────── */}
-      <section className="bg-ink py-16 sm:py-24">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      {/* ── The race story ──────────────────────────────────────────────── */}
+      <section id="race-story" className="scroll-mt-20 bg-paper py-20 sm:py-28">
+        <div className="mx-auto max-w-3xl px-4 sm:px-8">
           <Reveal>
-            <h2 className="font-display text-3xl sm:text-5xl uppercase text-cream mb-12">
-              By The Numbers
-            </h2>
+            <SectionHeading
+              eyebrow="How it actually went"
+              title="2,500 miles without a major failure."
+            />
           </Reveal>
+          <Reveal className="mt-8">
+            <p className="text-lg leading-relaxed text-ink/80">{raceStory.reliability.body}</p>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ── The numbers ─────────────────────────────────────────────────── */}
+      <section className="border-y border-line bg-mist py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-8">
           <Reveal>
+            <SectionHeading eyebrow="Verified figures" title="By the numbers" />
+          </Reveal>
+          <Reveal className="mt-12">
             <StatBand groups={bigNumbers} />
           </Reveal>
         </div>
       </section>
 
-      <section className="bg-cream py-16 sm:py-24">
-        <div className="mx-auto max-w-5xl px-5 sm:px-8">
+      {/* ── Legacy ──────────────────────────────────────────────────────── */}
+      <section className="bg-paper py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-8">
           <Reveal>
-            <h2 className="font-display text-3xl sm:text-4xl uppercase text-accent text-center mb-12">
-              Our Legacy
-            </h2>
+            <SectionHeading eyebrow="Our legacy" title="Three years in." />
           </Reveal>
-          <Reveal>
+          <Reveal className="mt-14">
             <Timeline entries={timeline} />
           </Reveal>
         </div>
       </section>
 
-      <section className="bg-ink text-cream py-16 sm:py-24">
-        <div className="mx-auto max-w-5xl px-5 sm:px-8 grid sm:grid-cols-2 gap-10">
-          <Reveal direction="left">
-            <h2 className="font-display text-3xl sm:text-4xl uppercase text-accent-light mb-4">
-              The Race
-            </h2>
-            <p className="text-cream/85">{race.americanSolarChallenge}</p>
+      {/* ── The race / qualifier ────────────────────────────────────────── */}
+      <section className="border-t border-line bg-surface py-20 sm:py-28">
+        <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-8 md:grid-cols-2">
+          <Reveal>
+            <Eyebrow>The race</Eyebrow>
+            <h2 className="display mt-4 text-4xl text-ink">American Solar Challenge</h2>
+            <p className="mt-4 text-lg leading-relaxed text-ink/75">{race.americanSolarChallenge}</p>
           </Reveal>
-          <Reveal direction="right">
-            <h2 className="font-display text-3xl sm:text-4xl uppercase text-accent-light mb-4">
-              The Qualifier
-            </h2>
-            <p className="text-cream/85">{race.formulaSunGrandPrix}</p>
+          <Reveal>
+            <Eyebrow>The qualifier</Eyebrow>
+            <h2 className="display mt-4 text-4xl text-ink">Formula Sun Grand Prix</h2>
+            <p className="mt-4 text-lg leading-relaxed text-ink/75">{race.formulaSunGrandPrix}</p>
           </Reveal>
         </div>
       </section>
 
-      <section className="bg-accent text-cream py-16 sm:py-24">
-        <Reveal className="mx-auto max-w-3xl px-5 sm:px-8 text-center">
-          <h2 className="font-display text-3xl sm:text-4xl uppercase mb-4">
-            Where We&apos;re Headed
-          </h2>
-          <p className="text-lg">{about.whereWeAreHeaded}</p>
-          <Link
-            href={APPLY_PATH}
-            className="mt-8 inline-block bg-ink text-cream font-label uppercase tracking-[0.14em] text-sm px-7 py-3 hover:bg-cream hover:text-ink transition-colors"
-          >
-            Join the Team
-          </Link>
-        </Reveal>
+      {/* ── Where we're headed ──────────────────────────────────────────── */}
+      <section className="relative overflow-hidden bg-charcoal text-white">
+        <Image
+          src={photos.pitCrewThree.src}
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover opacity-30"
+          style={{ objectPosition: photos.pitCrewThree.position }}
+        />
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-charcoal via-charcoal/90 to-charcoal/40" />
+        <div className="relative mx-auto max-w-4xl px-4 py-24 sm:px-8 sm:py-32">
+          <Reveal>
+            <SectionHeading tone="dark" eyebrow="Where we're headed" title="Sights set on Australia." />
+            <p className="mt-6 text-lg leading-relaxed text-white/80">{about.whereWeAreHeaded}</p>
+            <ButtonLink href={APPLY_PATH} variant="on-dark" className="mt-10">
+              Join the Team
+            </ButtonLink>
+          </Reveal>
+        </div>
       </section>
     </>
   );

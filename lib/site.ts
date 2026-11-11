@@ -57,3 +57,12 @@ export const external = {
   target: "_blank",
   rel: "noopener noreferrer",
 } as const;
+
+/** Primary navigation, shared by the header and footer. */
+export const NAV_LINKS = [
+  { href: "/about", label: "About" },
+  { href: "/cars", label: "Cars" },
+  { href: "/team", label: "Team" },
+  { href: "/sponsors", label: "Sponsors" },
+  { href: "/contact", label: "Contact" },
+];

@@ -1,187 +1,127 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import PageHeader from "@/components/PageHeader";
 import Reveal from "@/components/ScrollReveal";
 import CarShowcase from "@/components/CarShowcase";
 import SpecCallouts from "@/components/SpecCallout";
 import SpecTable from "@/components/SpecTable";
+import { ButtonLink, Eyebrow, SectionHeading } from "@/components/ui";
 import { build, cars, carSpecs, sakuraSpecs } from "@/lib/data";
 import { photos, sockeyeHero } from "@/lib/photos";
 
 export const metadata: Metadata = {
   title: "Cars",
   description:
-    "Sakura, #86: a three-wheeled solar car with 386 cells and a 5.25 kWh pack, 4th in the SOV class at the 2026 American Solar Challenge.",
+    "Sakura, #86: a three-wheeled solar car with 386 cells and a 5.25 kWh pack. Raced by the top American SOV team at the 2026 American Solar Challenge.",
 };
-
-/** In house, outsourced, purchased — published together so the split is plain. */
-const SOURCING = [
-  { title: "Built in house", items: build.inHouse },
-  { title: "Outsourced", items: build.outsourced },
-  { title: "Purchased", items: build.purchased },
-];
 
 export default function CarsPage() {
   return (
     <>
-      <PageHeader eyebrow="The Cars" title="Cars" />
+      <PageHeader
+        eyebrow={`The 2026 car · #${cars.sakura.number}`}
+        title={cars.sakura.name}
+        subtitle={cars.sakura.result}
+        photo={photos.heroSideProfile}
+      />
 
-      <section className="bg-cream py-16 sm:py-24">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <Reveal>
-            {/* Sakura only — never a Sockeye shot, which would mislabel the car. */}
-            <CarShowcase
-              photo={photos.headOnCockpit}
-              name={cars.sakura.name}
-              number={cars.sakura.number}
-              tagline={cars.sakura.result}
-              priority
-            />
+      <section className="bg-paper py-20 sm:py-28">
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-8 lg:grid-cols-12 lg:gap-16">
+          <Reveal className="lg:col-span-4">
+            <Eyebrow>The car</Eyebrow>
+            <h2 className="display mt-4 text-4xl text-ink sm:text-5xl">
+              Our first ground-up build.
+            </h2>
           </Reveal>
-          <Reveal>
-            <p className="mt-8 text-lg text-ink/85 max-w-3xl mx-auto">
+          <Reveal className="lg:col-span-8">
+            <p className="text-xl leading-relaxed text-ink/80 sm:text-2xl sm:leading-relaxed">
               {cars.sakura.description}
             </p>
           </Reveal>
         </div>
+        <Reveal className="mx-auto mt-16 max-w-7xl px-4 sm:px-8">
+          <SpecCallouts specs={carSpecs} />
+        </Reveal>
       </section>
 
-      <Reveal as="section">
-        <SpecCallouts specs={carSpecs} />
-      </Reveal>
-
-      <section className="bg-cream py-16 sm:py-24">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <section className="border-y border-line bg-surface py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-8">
           <Reveal>
-            <h2 className="font-display text-3xl sm:text-5xl uppercase text-ink mb-10">
-              Full Specification
-            </h2>
+            <SectionHeading eyebrow="Data sheet" title="Full specification" />
           </Reveal>
-          <Reveal>
+          <Reveal className="mt-12">
             <SpecTable groups={sakuraSpecs} />
           </Reveal>
         </div>
       </section>
 
       {/* ── How it gets made ──────────────────────────────────────────────── */}
-      <section className="bg-ink text-cream py-16 sm:py-24">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <section className="bg-mist py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-8">
           <Reveal>
-            <h2 className="font-display text-3xl sm:text-5xl uppercase text-accent-light mb-4">
-              How It Gets Built
-            </h2>
-            <p className="text-xl sm:text-2xl max-w-3xl">{build.headline}</p>
+            <SectionHeading eyebrow="How it gets built" title={build.headline} lede={build.timeline} />
           </Reveal>
 
-          <Reveal>
-            <div className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-px bg-cream/15">
-              <div className="bg-ink px-5 py-6">
-                <div className="font-display text-3xl sm:text-4xl tabular-nums leading-none">
-                  {build.hours}
+          <Reveal className="mt-12">
+            <dl className="grid gap-px overflow-hidden rounded-sm border border-line bg-line sm:grid-cols-3">
+              {[
+                { v: build.hours, k: "Build hours" },
+                { v: build.cost, k: "To build the car" },
+                { v: "~1", k: "Month to final assembly" },
+              ].map((s) => (
+                <div key={s.k} className="bg-surface px-6 py-6">
+                  <dt className="eyebrow text-ink/65">{s.k}</dt>
+                  <dd className="display mt-2 text-5xl tabular-nums text-purple">{s.v}</dd>
                 </div>
-                <div className="mt-2 font-label font-light text-xs uppercase tracking-widest text-cream/60">
-                  Build hours
-                </div>
-              </div>
-              <div className="bg-ink px-5 py-6">
-                <div className="font-display text-3xl sm:text-4xl tabular-nums leading-none">
-                  {build.cost}
-                </div>
-                <div className="mt-2 font-label font-light text-xs uppercase tracking-widest text-cream/60">
-                  To build the car
-                </div>
-              </div>
-              <div className="bg-ink px-5 py-6">
-                <div className="font-display text-3xl sm:text-4xl tabular-nums leading-none">
-                  ~1
-                </div>
-                <div className="mt-2 font-label font-light text-xs uppercase tracking-widest text-cream/60">
-                  Month to final assembly
-                </div>
-              </div>
-            </div>
-            <p className="mt-4 text-cream/70">{build.timeline}</p>
-            <p className="mt-2 text-cream/70 text-sm">{build.costNote}</p>
+              ))}
+            </dl>
+            <p className="mt-4 text-sm text-ink/65">{build.costNote}</p>
           </Reveal>
 
-          <div className="mt-14 grid sm:grid-cols-3 gap-10">
-            {SOURCING.map((column, i) => (
-              <Reveal key={column.title} direction="up" delay={i * 0.08}>
-                <h3 className="font-label uppercase tracking-[0.2em] text-xs text-accent-light mb-4">
-                  {column.title}
-                </h3>
-                <ul className="space-y-2 text-cream/85">
-                  {column.items.map((item) => (
-                    <li key={item} className="border-l-2 border-cream/25 pl-4">
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </Reveal>
-            ))}
-          </div>
-
-          <Reveal>
-            <p className="mt-12 max-w-3xl text-cream/85">{build.boards}</p>
-            <div className="mt-8 flex flex-wrap gap-x-10 gap-y-4 font-label font-light text-sm text-cream/60">
-              <span>
-                <span className="uppercase tracking-widest text-xs text-accent-light mr-2">
-                  Software
-                </span>
-                {build.software.join(", ")}
-              </span>
-              <span>
-                <span className="uppercase tracking-widest text-xs text-accent-light mr-2">
-                  Facilities
-                </span>
-                {build.facilities.join(", ")}
-              </span>
-            </div>
+          <Reveal className="mt-12 grid gap-8 md:grid-cols-12">
+            <p className="text-lg leading-relaxed text-ink/80 md:col-span-7">{build.boards}</p>
+            <dl className="space-y-4 md:col-span-5">
+              <div>
+                <dt className="eyebrow text-ink/65">Software</dt>
+                <dd className="mt-1 text-ink">{build.software.join(", ")}</dd>
+              </div>
+              <div>
+                <dt className="eyebrow text-ink/65">Facilities</dt>
+                <dd className="mt-1 text-ink">{build.facilities.join(", ")}</dd>
+              </div>
+            </dl>
           </Reveal>
         </div>
       </section>
 
       {/* ── The previous car ──────────────────────────────────────────────── */}
-      <section className="bg-cream py-16 sm:py-24">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <section className="bg-paper py-20 sm:py-28">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-8 md:grid-cols-2">
           <Reveal>
-            <p className="font-label font-light text-xs uppercase tracking-[0.3em] text-accent mb-3">
-              The 2025 car
-            </p>
+            {/* No number badge: #86 belongs to Sakura, and Sockeye's own
+                number has not been confirmed. */}
+            <CarShowcase photo={sockeyeHero} name={cars.sockeye.name} />
           </Reveal>
-          <div className="grid md:grid-cols-2 gap-10 items-center">
-            <Reveal direction="left">
-              {/* No number badge: #86 belongs to Sakura, and Sockeye's own
-                  number has not been confirmed. */}
-              <CarShowcase
-                photo={sockeyeHero}
-                name={cars.sockeye.name}
-                tagline={cars.sockeye.result}
-              />
-            </Reveal>
-            <Reveal direction="right">
-              <p className="text-lg text-ink/85">{cars.sockeye.description}</p>
-            </Reveal>
-          </div>
+          <Reveal>
+            <Eyebrow>The 2025 car</Eyebrow>
+            <p className="eyebrow mt-4 text-ink/65">{cars.sockeye.result}</p>
+            <p className="mt-5 text-lg leading-relaxed text-ink/80">{cars.sockeye.description}</p>
+          </Reveal>
         </div>
       </section>
 
-      <section className="bg-accent text-cream py-16 sm:py-24 text-center">
-        <Reveal className="mx-auto max-w-2xl px-5 sm:px-8">
-          <h2 className="font-display text-3xl sm:text-4xl uppercase mb-4">
-            Help Us Build The Next One
-          </h2>
-          <p className="text-lg mb-8">
-            The chassis needs repairing and the electrical system is being
-            rebuilt from the ground up. That takes hands on the shop floor and
-            partners behind the budget.
-          </p>
-          <Link
-            href="/contact"
-            className="inline-block bg-ink text-cream font-label uppercase tracking-[0.14em] text-sm px-7 py-3 hover:bg-cream hover:text-ink transition-colors"
-          >
-            Get Involved
-          </Link>
+      <section className="border-t border-line bg-mist py-20 sm:py-24">
+        <Reveal className="mx-auto flex max-w-7xl flex-col gap-8 px-4 sm:px-8 lg:flex-row lg:items-end lg:justify-between">
+          <SectionHeading
+            eyebrow="Next season"
+            title="Help us build the next one."
+            lede="The electrical system is being rebuilt from the ground up. That takes hands on the shop floor and partners behind the budget."
+          />
+          <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
+            <ButtonLink href="/sponsors">Sponsor</ButtonLink>
+            <ButtonLink href="/contact" variant="secondary">
+              Get in touch
+            </ButtonLink>
+          </div>
         </Reveal>
       </section>
     </>

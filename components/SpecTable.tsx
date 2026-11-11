@@ -2,27 +2,25 @@ import type { SpecGroup } from "@/lib/data";
 
 /**
  * The full published specification. A definition list rather than a table:
- * these are label/value pairs, not a grid of comparable rows, and the semantics
- * survive the two-column-to-one-column collapse on narrow screens.
+ * these are label/value pairs, and the semantics survive the column collapse.
  */
 export default function SpecTable({ groups }: { groups: SpecGroup[] }) {
   return (
-    <div className="grid md:grid-cols-2 gap-x-12 gap-y-10">
+    <div className="grid gap-x-12 gap-y-12 md:grid-cols-2">
       {groups.map((g) => (
         <section key={g.group}>
-          <h3 className="font-display text-xl sm:text-2xl uppercase text-accent border-b-2 border-ink pb-2 mb-1">
+          <h3 className="display flex items-center gap-3 border-b-2 border-ink pb-2 text-2xl text-ink">
+            <span aria-hidden="true" className="h-2 w-2 rounded-full bg-purple" />
             {g.group}
           </h3>
           <dl>
             {g.rows.map((row) => (
               <div
                 key={row.label}
-                className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-ink/15 py-2.5"
+                className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-line py-3"
               >
-                <dt className="font-label font-light text-xs uppercase tracking-widest text-ink/60">
-                  {row.label}
-                </dt>
-                <dd className="text-ink text-right tabular-nums">{row.value}</dd>
+                <dt className="eyebrow text-ink/65">{row.label}</dt>
+                <dd className="text-right tabular-nums text-ink">{row.value}</dd>
               </div>
             ))}
           </dl>
