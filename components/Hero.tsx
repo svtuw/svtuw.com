@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { blurProps } from "@/lib/blur";
 import { ButtonLink } from "./ui";
 import CountUp from "./CountUp";
 import { photos } from "@/lib/photos";
@@ -22,6 +23,7 @@ export default function Hero() {
           fill
           priority
           sizes="100vw"
+          {...blurProps(photo.src)}
           className="hero-settle -z-20 object-cover"
           style={{ objectPosition: photo.position }}
         />

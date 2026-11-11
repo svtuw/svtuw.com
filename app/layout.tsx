@@ -13,12 +13,36 @@ const archivo = Archivo({
   axes: ["wdth"],
 });
 
+// Link previews (Discord, iMessage, Slack...) need absolute image URLs, and the
+// pages are prerendered, so the public origin must be known at build time.
+// Set SITE_URL in the deploy environment; Coolify's own COOLIFY_URL is the
+// fallback.
+const SITE_URL =
+  process.env.SITE_URL ?? process.env.COOLIFY_URL?.split(",")[0] ?? "http://localhost:3000";
+
+const DESCRIPTION = `${TEAM_NAME} is a student team at the ${UNIVERSITY} that designs, builds, and races a solar car. In 2026 we were the top American team in the SOV class at the American Solar Challenge, finishing 4th in the class.`;
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     default: `${TEAM_NAME} — ${UNIVERSITY}`,
     template: `%s — ${TEAM_NAME}`,
   },
-  description: `${TEAM_NAME} is a student team at the ${UNIVERSITY} that designs, builds, and races a solar car. In 2026 we were the top American team in the SOV class at the American Solar Challenge, finishing 4th in the class.`,
+  description: DESCRIPTION,
+  openGraph: {
+    type: "website",
+    siteName: TEAM_NAME,
+    // No og:title/og:description here: they'd pin every page's preview to the
+    // home page's copy. Previews fall back to each page's own <title> and
+    // description instead.
+    images: [{ url: "/og-logo.png", width: 512, height: 512, alt: `${TEAM_NAME} logo` }],
+  },
+  // "summary" renders the square logo as a small thumbnail beside the text,
+  // rather than stretching it into a full-width banner.
+  twitter: {
+    card: "summary",
+    images: ["/og-logo.png"],
+  },
 };
 
 export const viewport: Viewport = {
