@@ -20,7 +20,7 @@ export default function ContactBlock() {
                 {...(c.ext ? external : {})}
                 className="group grid min-h-24 items-center gap-2 py-6 sm:grid-cols-12 sm:gap-6"
               >
-                <span className="label text-ink/55 sm:col-span-3">{c.label}</span>
+                <span className="label text-ink/60 sm:col-span-3">{c.label}</span>
                 <span className="display break-all text-[clamp(1.5rem,3.4vw,2.75rem)] transition-colors group-hover:text-purple sm:col-span-8">
                   {c.value}
                 </span>
@@ -30,7 +30,7 @@ export default function ContactBlock() {
           ))}
         </ul>
         <div className="mt-14 grid gap-6 sm:grid-cols-12">
-          <p className="label text-ink/55 sm:col-span-3">Find us</p>
+          <p className="label text-ink/60 sm:col-span-3">Find us</p>
           <div className="sm:col-span-9">
             <p className="display text-2xl">{contact.location}</p>
             <p className="mt-3 text-lg text-ink/70">{contact.eventLine}</p>

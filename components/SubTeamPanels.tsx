@@ -36,7 +36,7 @@ export default function SubTeamPanels({ teams }: { teams: SubTeam[] }) {
               key={team.name}
               className="border-b border-line py-7"
             >
-              <h3 className="display text-[clamp(1.75rem,3vw,2.5rem)]">
+              <h3 className="display text-[clamp(1.5rem,3vw,2.5rem)]">
                 {team.name}
               </h3>
               {team.description && <p className="mt-3 text-lg text-ink/70">{team.description}</p>}
@@ -55,7 +55,7 @@ export default function SubTeamPanels({ teams }: { teams: SubTeam[] }) {
                 className="group flex w-full cursor-pointer items-center justify-between gap-4 py-7 text-left"
               >
                 <span>
-                  <span className="display block text-[clamp(1.75rem,3vw,2.5rem)] transition-colors group-hover:text-purple">{team.name}</span>
+                  <span className="display block text-[clamp(1.5rem,3vw,2.5rem)] transition-colors group-hover:text-purple">{team.name}</span>
                   <span className="label mt-2 block text-ink/60">
                     {team.projects?.length} projects
                   </span>

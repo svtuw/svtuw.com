@@ -59,7 +59,9 @@ export const sovClaim = {
 export const statStrip = [
   { value: "#1", label: "American SOV team · ASC 2026" },
   { value: "4th", label: "SOV class overall" },
-  { value: "1,749.4", label: "Official race miles" },
+  // Official miles: 1,749.4 at ASC + 840.1 at FSGP (271 laps of the 3.1-mile
+  // track).
+  { value: "2,589.5", label: "Official race miles · ASC + FSGP 2026" },
   { value: "~50", label: "Students" },
 ];
 
@@ -343,7 +345,7 @@ export const cars = {
     result: `${sovClaim.short} · 4th in SOV class · 2026 American Solar Challenge`,
     /** Why the name, and why the car exists in the shape it does. */
     description:
-      "Sakura is named for the cherry blossoms on the UW campus. A rule change that raised the allowed solar array area from 4 m² to 6 m² meant starting from a blank sheet, and the result was a three-wheeled, bullet-shaped body carrying 386 cells over a carbon-fiber sandwich chassis. Across the Formula Sun Grand Prix and the American Solar Challenge, it drove more than 2,500 miles without a major failure.",
+      "Sakura is named for the cherry blossoms on the UW campus. A rule change that raised the allowed solar array area from 4 m² to 6 m² meant starting from a blank sheet, and the result was a three-wheeled, bullet-shaped body carrying 386 cells over a carbon-fiber sandwich chassis. Across the Formula Sun Grand Prix and the American Solar Challenge, it drove 2,589.5 official race miles without a major failure.",
   },
   sockeye: {
     name: "Sockeye",
@@ -533,7 +535,7 @@ export const season2026 = {
 export const raceStory = {
   reliability: {
     title: "Then it just kept going",
-    body: "Sakura drove over 2,500 miles across the Formula Sun Grand Prix and the American Solar Challenge combined, and completed both competitions without a single major failure.",
+    body: "Sakura drove 2,589.5 official race miles across the Formula Sun Grand Prix and the American Solar Challenge combined, and completed both competitions without a single major failure.",
   },
 };
 
@@ -542,9 +544,9 @@ export type BigNumber = { value: string; label: string };
 /**
  * The stats band. Grouped for legibility only — every figure is verified.
  *
- * Total-miles-driven figures are deliberately absent: 2,438.8 (ASC), 840.1
- * (FSGP) and "over 2,500 across both" do not reconcile with each other or with
- * the official 1,749.4. Only the official figure is published.
+ * Mileage is official miles only: 1,749.4 at ASC and 840.1 at FSGP (271 laps
+ * of the 3.1-mile track), 2,589.5 combined. Odometer totals (2,438.8 at ASC)
+ * are not published.
  */
 export const bigNumbers: { group: string; items: BigNumber[] }[] = [
   {
@@ -552,7 +554,7 @@ export const bigNumbers: { group: string; items: BigNumber[] }[] = [
     items: [
       { value: "#1", label: "American SOV team, ASC 2026" },
       { value: "4th", label: "SOV class overall" },
-      { value: "1,749.4", label: "Official race miles" },
+      { value: "1,749.4", label: "Official ASC miles" },
       { value: "58:41:43", label: "Official time" },
       { value: "30.1", label: "Average mph" },
       { value: "3:44", label: "Fastest lap, 3.1 mile track" },
@@ -617,7 +619,7 @@ export const raceFormat = {
  *
  * TODO, all required before this page can go live:
  *   - Full sponsor list with correct legal names and tier assignments
- *   - The tier structure with dollar amounts and per-tier benefits (see lib/tiers.ts)
+ *   - The tier structure with dollar amounts and per-tier benefits
  *   - Sponsorship contact email
  *   - Whether a sponsorship packet PDF exists to link
  */

@@ -22,7 +22,7 @@ A young team with real results. The team was founded in 2023 and took its first 
 
 ## Operating Context
 
-- Built with Next.js 16, React 19, Tailwind 4 and GSAP, and deployed on Vercel. A separate lab branch deployment is linked from the footer star.
+- Built with Next.js 16, React 19 and Tailwind 4, and deployed on Vercel. A separate lab branch deployment exists but is not linked from the site.
 - Pages: Home, About, Cars, Team, Sponsors, Apply, Contact.
 - Applying is per subteam (Mechanical, Electrical, Business) through Google Forms, collected on `/apply`.
 - Donations go through Zeffy. The contact email is svtuw@uw.edu.

@@ -65,12 +65,12 @@ export default function Hero() {
           {statStrip.map((item, i) => (
             <div
               key={item.label}
-              className={`flex flex-col-reverse justify-end gap-2 px-4 py-6 sm:px-8 sm:py-8 lg:px-12 border-line ${
+              className={`flex flex-col-reverse justify-end gap-2 px-4 py-6 sm:px-8 sm:py-8 xl:px-12 border-line ${
                 i % 2 === 1 ? "border-l" : ""
               } ${i >= 2 ? "border-t lg:border-t-0" : ""} ${i === 2 ? "lg:border-l" : ""}`}
             >
               <dt className="label text-ink/60">{item.label}</dt>
-              <dd className="display tabular-nums text-[clamp(1.875rem,4.4vw,3.75rem)] leading-none">
+              <dd className="display tabular-nums text-[clamp(1.5rem,7.5vw,3.75rem)] leading-none lg:text-[clamp(1.75rem,3.6vw,3.75rem)]">
                 <CountUp value={item.value} />
               </dd>
             </div>

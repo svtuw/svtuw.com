@@ -50,13 +50,13 @@ export default function ApplyPage() {
                 <a
                   href={path.href}
                   {...external}
-                  className="group grid gap-4 py-10 md:grid-cols-12 md:items-center md:gap-8"
+                  className="group grid gap-4 py-10 lg:grid-cols-12 lg:items-center lg:gap-8"
                 >
-                  <h2 className="display text-[clamp(2rem,3.4vw,3.25rem)] leading-none transition-colors group-hover:text-purple md:col-span-5">
+                  <h2 className="display text-[clamp(2rem,3.4vw,3.25rem)] leading-none transition-colors group-hover:text-purple lg:col-span-5">
                     {path.name}
                   </h2>
-                  <p className="max-w-[52ch] text-lg leading-relaxed text-ink/70 md:col-span-4">{path.blurb}</p>
-                  <span className="ui-caps inline-flex min-h-12 items-center justify-center gap-3 bg-purple px-6 text-[0.8125rem] text-white transition-colors group-hover:bg-husky md:col-span-3 md:justify-self-end">
+                  <p className="max-w-[52ch] text-lg leading-relaxed text-ink/70 lg:col-span-4">{path.blurb}</p>
+                  <span className="ui-caps inline-flex min-h-12 items-center justify-center gap-3 bg-purple px-6 text-[0.8125rem] text-white transition-colors group-hover:bg-husky lg:col-span-3 lg:justify-self-end">
                     Apply to {path.name}
                     <Arrow className="transition-transform duration-300 group-hover:translate-x-1" />
                   </span>

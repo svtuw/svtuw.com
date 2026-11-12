@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import type { Photo } from "@/lib/photos";
 
@@ -14,14 +14,23 @@ export default function SpotlightCard({
   photo: Photo;
 }) {
   const [open, setOpen] = useState(false);
+  // A mouse opens the card on hover, so its click must not close it again.
+  const viaMouse = useRef(false);
 
   return (
     <button
       type="button"
-      onClick={() => setOpen(true)}
-      onMouseEnter={() => setOpen(true)}
-      onMouseLeave={() => setOpen(false)}
-      onFocus={() => setOpen(true)}
+      onPointerDown={(e) => (viaMouse.current = e.pointerType === "mouse")}
+      onKeyDown={() => (viaMouse.current = false)}
+      onClick={() => {
+        if (viaMouse.current) setOpen(true);
+        else setOpen((v) => !v);
+      }}
+      onPointerEnter={(e) => e.pointerType === "mouse" && setOpen(true)}
+      onPointerLeave={(e) => e.pointerType === "mouse" && setOpen(false)}
+      // Keyboard focus only: a tap also focuses the button, and opening on that
+      // focus would let the tap's click immediately close it.
+      onFocus={(e) => e.currentTarget.matches(":focus-visible") && setOpen(true)}
       onBlur={() => setOpen(false)}
       aria-expanded={open}
       className="relative block w-full cursor-pointer text-left aspect-[4/5] overflow-hidden bg-night"
@@ -38,7 +47,7 @@ export default function SpotlightCard({
 
       <div className="absolute inset-x-0 bottom-0 px-4 py-4 sm:px-5 sm:py-5">
         <span aria-hidden="true" className={`mb-3 block h-0.5 bg-lilac transition-all duration-300 ${open ? "w-12" : "w-6"}`} />
-        <h3 className="display text-xl sm:text-2xl text-white">
+        <h3 className="display text-xl text-white sm:text-2xl lg:text-lg xl:text-2xl">
           {title}
         </h3>
         <p

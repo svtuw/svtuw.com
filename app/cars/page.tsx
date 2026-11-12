@@ -40,15 +40,15 @@ export default function CarsPage() {
       </section>
 
       <section className="bg-snow py-24 sm:py-32">
-        <Container className="grid gap-10 lg:grid-cols-12 lg:gap-16">
-          <Reveal className="lg:col-span-4">
+        <Container className="grid gap-10 lg:grid-cols-12 lg:gap-10 xl:gap-16">
+          <Reveal className="lg:col-span-5">
             <SectionHeading
               size="md"
               title="Full specification"
               lede="Open a system to see its numbers."
             />
           </Reveal>
-          <Reveal className="lg:col-span-8">
+          <Reveal className="lg:col-span-7">
             <SpecTable groups={sakuraSpecs} />
           </Reveal>
         </Container>
@@ -103,7 +103,7 @@ export default function CarsPage() {
                   }`}
                 >
                   <dt className="label text-white/55">{s.k}</dt>
-                  <dd className="display text-[clamp(2.25rem,4vw,3.5rem)] leading-none tabular-nums">
+                  <dd className="display text-[clamp(2.25rem,4vw,3.5rem)] leading-none tabular-nums sm:text-[clamp(1.75rem,3.6vw,3.5rem)]">
                     <CountUp value={s.v} />
                   </dd>
                 </div>
@@ -137,7 +137,7 @@ export default function CarsPage() {
             <CarShowcase photo={sockeyeHero} name={cars.sockeye.name} />
           </Reveal>
           <Reveal className="lg:col-span-5">
-            <h2 className="display text-[clamp(3rem,6vw,5rem)] leading-[0.86]">{cars.sockeye.name}</h2>
+            <h2 className="display text-[clamp(2.5rem,5vw,5rem)] leading-[0.86]">{cars.sockeye.name}</h2>
             <p className="mt-5 font-semibold text-purple">{cars.sockeye.result}</p>
             <p className="mt-5 max-w-[56ch] text-lg leading-relaxed text-ink/75">{cars.sockeye.description}</p>
           </Reveal>

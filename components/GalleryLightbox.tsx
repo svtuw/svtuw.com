@@ -185,7 +185,7 @@ export default function GalleryLightbox({
   /**
    * Portalled to <body> rather than rendered in place. `position: fixed` is
    * resolved against the nearest ancestor carrying a transform, and the
-   * gallery sits inside a GSAP reveal wrapper that leaves one behind — in
+   * gallery sits inside a reveal wrapper that can carry one — in
    * place, the overlay anchored to that wrapper and rendered as a 1088x439
    * box 3146px down the page instead of covering the viewport. Moving it to
    * <body> puts the viewport back as its containing block.

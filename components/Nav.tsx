@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { APPLY_PATH, NAV_LINKS, TEAM_NAME, external, links } from "@/lib/site";
 
 /**
@@ -16,6 +16,7 @@ export default function Nav() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
   // Close the menu on navigation, during render rather than in an effect.
   const [prevPath, setPrevPath] = useState(pathname);
@@ -33,12 +34,22 @@ export default function Nav() {
 
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      // Focus may be on a link inside the sheet that is about to be hidden.
+      toggleRef.current?.focus();
+    };
     window.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
+    // The open sheet covers the page, so the page behind it leaves the tab
+    // order and the accessibility tree until the sheet closes.
+    const behind = document.querySelectorAll<HTMLElement>("body > main, body > footer");
+    behind.forEach((el) => (el.inert = true));
     return () => {
       window.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
+      behind.forEach((el) => (el.inert = false));
     };
   }, [open]);
 
@@ -49,7 +60,7 @@ export default function Nav() {
       className={`on-night fixed inset-x-0 top-0 z-50 text-white transition-[background-color,border-color] duration-300 ${
         solid
           ? "border-b border-white/10 bg-night/95 backdrop-blur-md"
-          : "border-b border-transparent bg-gradient-to-b from-night/70 to-transparent"
+          : "border-b border-transparent bg-gradient-to-b from-night/90 via-night/60 to-transparent"
       }`}
       style={{ paddingTop: "env(safe-area-inset-top)" }}
     >
@@ -74,7 +85,7 @@ export default function Nav() {
                 href={link.href}
                 aria-current={current ? "page" : undefined}
                 className={`ui-caps relative px-4 py-3 text-[0.8125rem] transition-colors ${
-                  current ? "text-white" : "text-white/70 hover:text-white"
+                  current ? "text-white" : "text-white/85 hover:text-white"
                 }`}
               >
                 {link.label}
@@ -92,7 +103,7 @@ export default function Nav() {
         <div className="flex items-center gap-2">
           <Link
             href={APPLY_PATH}
-            className="ui-caps hidden min-h-11 items-center px-4 text-[0.8125rem] text-white/80 transition-colors hover:text-white xl:inline-flex"
+            className="ui-caps hidden min-h-11 items-center px-4 text-[0.8125rem] text-white/85 transition-colors hover:text-white xl:inline-flex"
           >
             Join the team
           </Link>
@@ -110,6 +121,7 @@ export default function Nav() {
             Sponsor us
           </Link>
           <button
+            ref={toggleRef}
             type="button"
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
@@ -143,7 +155,7 @@ export default function Nav() {
         id="mobile-menu"
         aria-label="Mobile"
         hidden={!open}
-        className="lg:hidden h-[calc(100svh-4rem)] overflow-y-auto border-t border-white/10 bg-night px-4 pb-10 pt-4 sm:px-8"
+        className="lg:hidden h-[calc(100svh-4rem)] overflow-y-auto sm:h-[calc(100svh-5rem)] border-t border-white/10 bg-night px-4 pb-10 pt-4 sm:px-8"
       >
         <ul className="flex flex-col">
           {NAV_LINKS.map((link) => {

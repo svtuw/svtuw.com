@@ -37,12 +37,12 @@ export default function Home() {
                 <tbody className="border-t-2 border-ink">
                   {season2026.ahead.map((team, i) => (
                     <tr key={team} className="border-b border-line">
-                      <td className="display w-14 py-4 text-2xl tabular-nums text-ink/40">{i + 1}</td>
+                      <th scope="row" className="display w-14 py-4 text-left text-2xl font-[850] tabular-nums text-ink/50">{i + 1}</th>
                       <td className="py-4 text-lg text-ink/75">{team}</td>
                     </tr>
                   ))}
                   <tr className="border-b-2 border-ink bg-snow">
-                    <td className="display w-14 py-5 pl-3 text-2xl tabular-nums text-purple">4</td>
+                    <th scope="row" className="display w-14 py-5 pl-3 text-left text-2xl font-[850] tabular-nums text-purple">4</th>
                     <td className="py-5 pr-3">
                       <span className="block text-lg font-semibold text-ink">{TEAM_NAME}, USA</span>
                       <span className="block text-sm text-ink/65">Car #{cars.sakura.number} · 1,749.4 mi · full base route</span>
@@ -108,7 +108,7 @@ export default function Home() {
                 } ${i === 3 ? "lg:pl-8" : ""}`}
               >
                 <dt className="label text-white/55">{s.label}</dt>
-                <dd className="display whitespace-nowrap tabular-nums text-[clamp(1.625rem,3vw,2.75rem)] leading-none">
+                <dd className="display tabular-nums text-[clamp(1.25rem,5.2vw,2.75rem)] leading-none lg:text-[clamp(1.5rem,2.6vw,2.75rem)]">
                   <CountUp value={s.value} />
                 </dd>
               </div>

@@ -94,7 +94,7 @@ export default function PhotoGallery({ photos }: { photos: GalleryPhoto[] }) {
                 }}
                 onClick={() => setViewing(i)}
                 aria-label={`View larger: ${photo.alt}`}
-                className="group relative block aspect-[3/2] w-full cursor-zoom-in overflow-hidden bg-mist"
+                className="group relative block aspect-[3/2] w-full cursor-zoom-in overflow-hidden bg-snow"
               >
                 <Image
                   src={photo.src}

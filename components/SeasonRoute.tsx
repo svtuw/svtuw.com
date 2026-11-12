@@ -6,7 +6,13 @@ import { season2026 } from "@/lib/data";
  * official 1,749.4 miles, so the bar is the real race, not an illustration.
  * Each stage is labelled with its miles and the stage point it finished at.
  */
-const SHADES = ["bg-purple", "bg-[#6a4ca8]", "bg-[#8f77c6]", "bg-lilac"];
+// Purple to lilac in even steps, mixed from the two tokens.
+const SHADES = [
+  "bg-purple",
+  "bg-[color-mix(in_srgb,var(--color-purple),var(--color-lilac)_33%)]",
+  "bg-[color-mix(in_srgb,var(--color-purple),var(--color-lilac)_67%)]",
+  "bg-lilac",
+];
 
 export default function SeasonRoute({ tone = "light" }: { tone?: "light" | "dark" }) {
   const stages = season2026.stages.map((s) => ({

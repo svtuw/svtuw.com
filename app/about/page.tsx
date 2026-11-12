@@ -124,7 +124,7 @@ export default function AboutPage() {
       <section id="race-story" className="scroll-mt-24 bg-snow py-24 sm:py-32">
         <Container className="grid gap-10 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-5">
-            <SectionHeading title="2,500 miles without a major failure." />
+            <SectionHeading title="2,589.5 miles without a major failure." />
           </Reveal>
           <Reveal className="lg:col-span-7">
             <p className="text-xl leading-relaxed text-ink/80 sm:text-2xl sm:leading-relaxed text-pretty">

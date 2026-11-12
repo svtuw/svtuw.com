@@ -21,7 +21,7 @@ typography:
     fontVariation: "\"wdth\" 125"
   headline:
     fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(2.25rem, 5vw, 4.25rem)"
+    fontSize: "clamp(2rem, 5vw, 4.25rem)"
     fontWeight: 850
     lineHeight: 0.92
     letterSpacing: "-0.01em"
@@ -175,7 +175,7 @@ A near-monochrome night-and-white system with one saturated team colour and its 
 
 ### Hierarchy
 - **Display** (850, 125% width, uppercase, clamp(3rem, 7vw, 6.75rem), line-height 0.86): the page title in every night header. The home hero runs larger, clamp(3.5rem, 8.4vw, 8rem) at 0.84.
-- **Headline** (850, 125% width, uppercase, clamp(2.25rem, 5vw, 4.25rem), line-height 0.92): section headings via SectionHeading; a medium step runs clamp(1.75rem, 3.4vw, 2.75rem). Balanced wrap.
+- **Headline** (850, 125% width, uppercase, clamp(2rem, 5vw, 4.25rem), line-height 0.92): section headings via SectionHeading; a medium step runs clamp(1.75rem, 3.4vw, 2.75rem). Balanced wrap.
 - **Title** (850, 125% width, uppercase, roughly 1.5 to 2.25rem): sub-headings inside a section, group headings above spec lists, and big stat figures (always tabular numerals).
 - **Body** (400, 100% width, 1.125rem, line-height 1.625): ledes and paragraphs, held to 44 to 62ch. Pretty wrap. Ink at 70 to 75% on white, white at 72 to 85% on night.
 - **UI caps** (700, 112% width, 0.8125rem, 0.06em tracking, uppercase): buttons, arrow links and nav links. Nothing else.
@@ -293,4 +293,4 @@ CAD wireframes ship as light line art (near-white with a faint lilac, on transpa
 - **Don't** add a second typeface, a monospace telemetry face, or condensed caps.
 - **Don't** style photographs as Polaroids, tilt them, or give them drop shadows; overlap uses the white matte.
 - **Don't** use a novel icon where a standard one exists (menu, close, chevron).
-- **Don't** introduce new colour tokens or reach for the legacy aliases (paper, surface, mist, charcoal, cream, accent); they exist only for the gallery lightbox and the lab racing grid.
+- **Don't** introduce new colour tokens or reach for the legacy `cream` alias and `.eyebrow` class; they exist only for the gallery lightbox.

@@ -44,7 +44,7 @@ export function SectionHeading({
       <H
         className={`display text-balance ${
           size === "lg"
-            ? "text-[clamp(2.25rem,5vw,4.25rem)]"
+            ? "text-[clamp(2rem,5vw,4.25rem)]"
             : "text-[clamp(1.75rem,3.4vw,2.75rem)]"
         } ${tone === "dark" ? "text-white" : "text-ink"}`}
       >

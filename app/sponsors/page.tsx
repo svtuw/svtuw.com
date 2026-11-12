@@ -26,7 +26,7 @@ const SPONSOR_MAIL = `mailto:${links.email}?subject=${encodeURIComponent("Sponso
 
 const PROOF = [
   { value: "#1", label: "American SOV team · ASC 2026" },
-  { value: "1,749.4", label: "Official race miles" },
+  { value: "2,589.5", label: "Official race miles · ASC + FSGP 2026" },
   { value: "~50", label: "Students on the team" },
   { value: String(alumniEmployers.length), label: "Companies our alumni joined" },
 ];
@@ -81,7 +81,7 @@ export default function SponsorsPage() {
                 }`}
               >
                 <dt className="label text-ink/60">{p.label}</dt>
-                <dd className="display text-[clamp(2.25rem,4.4vw,3.75rem)] leading-none tabular-nums">
+                <dd className="display text-[clamp(1.5rem,7.5vw,3.75rem)] leading-none lg:text-[clamp(1.75rem,3.6vw,3.75rem)] tabular-nums">
                   <CountUp value={p.value} />
                 </dd>
               </div>
@@ -142,13 +142,13 @@ export default function SponsorsPage() {
                   <a
                     href={w.href}
                     {...(ext ? external : {})}
-                    className="group grid gap-4 py-10 md:grid-cols-12 md:items-center md:gap-8"
+                    className="group grid gap-4 py-10 lg:grid-cols-12 lg:items-center lg:gap-8"
                   >
-                    <h3 className="display text-[clamp(1.75rem,3vw,2.5rem)] transition-colors group-hover:text-purple md:col-span-4">
+                    <h3 className="display text-[clamp(1.75rem,3vw,2.5rem)] transition-colors group-hover:text-purple lg:col-span-4">
                       {w.title}
                     </h3>
-                    <p className="max-w-[60ch] leading-relaxed text-ink/70 md:col-span-6">{w.body}</p>
-                    <span className="ui-caps inline-flex items-center gap-3 text-[0.8125rem] text-purple md:col-span-2 md:justify-self-end">
+                    <p className="max-w-[60ch] leading-relaxed text-ink/70 lg:col-span-6">{w.body}</p>
+                    <span className="ui-caps inline-flex items-center gap-3 text-[0.8125rem] text-purple lg:col-span-2 lg:justify-self-end">
                       {w.cta}
                       <Arrow className="transition-transform duration-300 group-hover:translate-x-1" />
                     </span>
@@ -181,7 +181,7 @@ export default function SponsorsPage() {
               <ButtonLink href={SPONSOR_MAIL} variant="on-dark">
                 Become a sponsor
               </ButtonLink>
-              <a href={`mailto:${links.email}`} className="link-underline text-sm text-white/80 hover:text-white">
+              <a href={`mailto:${links.email}`} className="link-underline inline-flex min-h-11 items-center text-sm text-white/80 hover:text-white">
                 {links.email}
               </a>
             </div>

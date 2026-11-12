@@ -23,7 +23,7 @@ export default function StatBand({
             {g.items.map((item) => (
               <div key={item.label} className="flex flex-col-reverse justify-end gap-2 border-b border-white/10 py-6">
                 <dt className="label leading-snug text-white/55">{item.label}</dt>
-                <dd className="display whitespace-nowrap text-[clamp(1.5rem,2.3vw,2.25rem)] leading-none tabular-nums text-white">
+                <dd className="display whitespace-nowrap text-[clamp(1.25rem,6.5vw,1.5rem)] sm:text-[clamp(1.5rem,2.3vw,2.25rem)] leading-none tabular-nums text-white">
                   <CountUp value={item.value} />
                 </dd>
               </div>
