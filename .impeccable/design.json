@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-11T08:01:02+00:00",
+  "generatedAt": "2026-11-12T05:16:45+00:00",
   "title": "Design System: Washington Solar Car",
   "extensions": {
     "colorMeta": {
@@ -147,11 +147,11 @@
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Section headings via SectionHeading; medium step clamp(1.75rem, 3.4vw, 2.75rem)."
+        "purpose": "Section headings via SectionHeading at clamp(2rem, 5vw, 4.25rem); medium step clamp(1.75rem, 3.4vw, 2.75rem). Every word fits its column from 320px up."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "In-section sub-headings, spec group headings, and stat figures with tabular numerals."
+        "purpose": "In-section sub-headings, spec group headings, and stat figures with tabular numerals; stat figures scale with their cell (about 7.5vw on phones, 3.6vw from 1024px, max 3.75rem) and may wrap a unit, never overflow."
       },
       "body": {
         "displayName": "Body",
@@ -189,8 +189,8 @@
       },
       {
         "name": "reveal",
-        "value": "y 14px (or x 14px) to rest, no fade, 0.7s expo.out, once at 88% viewport",
-        "purpose": "Section content easing into place on scroll; always fully visible, never reverses."
+        "value": "y 14px (or x 14px) to rest, no fade, 700ms cubic-bezier(0.16, 1, 0.3, 1) CSS transition, once when the top passes 88% of the viewport; offset applied before entry",
+        "purpose": "Section content easing into place on scroll (IntersectionObserver, no animation library); always fully visible, never reverses."
       },
       {
         "name": "count-up",
@@ -209,7 +209,7 @@
       },
       {
         "name": "nav-solid",
-        "value": "background and border 300ms after 24px of scroll",
+        "value": "transparent with night fade (90% top, 60% mid, clear foot) to solid night at 95% with blur, background and border 300ms after 24px of scroll",
         "purpose": "Nav turns from transparent fade to solid night."
       },
       {
@@ -250,6 +250,11 @@
         "name": "hero-scrim",
         "value": "linear-gradient(to right, rgb(11 11 14/0.88) 0%, rgb(11 11 14/0.55) 42%, rgb(11 11 14/0) 75%), linear-gradient(to top, rgb(11 11 14/0.7) 0%, rgb(11 11 14/0) 45%)",
         "purpose": "Home hero, headline lower left."
+      },
+      {
+        "name": "nav-fade",
+        "value": "linear-gradient(to bottom, rgb(11 11 14/0.9), rgb(11 11 14/0.6), transparent)",
+        "purpose": "Transparent nav over header photos; keeps links at 4.5:1 over bright skies."
       }
     ]
   },
@@ -284,7 +289,7 @@
       "refersTo": "arrow-link",
       "description": "Secondary action: underlined caps with a trailing arrow, purple on light, lilac on night.",
       "html": "<a class=\"ds-arrow\" href=\"#\"><span>Give to the team</span><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"square\"><path d=\"M3 10h13M11 4.5 16.5 10 11 15.5\"/></svg></a>",
-      "css": ".ds-arrow{font-family:var(--font-archivo), Archivo, ui-sans-serif, system-ui, sans-serif;font-stretch:112%;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;font-size:0.8125rem;display:inline-flex;align-items:center;gap:12px;min-height:44px;color:#4b2e83;text-decoration:none;transition:color 200ms;} .ds-arrow span{border-bottom:1px solid currentColor;padding-bottom:4px;} .ds-arrow svg{transition:transform 300ms ease-out;} .ds-arrow:hover{color:#32006e;} .ds-arrow:hover svg{transform:translateX(4px);} .ds-arrow:focus-visible{outline:2px solid #4b2e83;outline-offset:3px;}"
+      "css": ".ds-arrow{font-family:var(--font-archivo), Archivo, ui-sans-serif, system-ui, sans-serif;font-stretch:112%;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;font-size:0.9375rem;display:inline-flex;align-items:center;gap:12px;min-height:44px;color:#4b2e83;text-decoration:none;transition:color 200ms;} .ds-arrow span{border-bottom:1px solid currentColor;padding-bottom:4px;} .ds-arrow svg{transition:transform 300ms ease-out;} .ds-arrow:hover{color:#32006e;} .ds-arrow:hover svg{transform:translateX(4px);} .ds-arrow:focus-visible{outline:2px solid #4b2e83;outline-offset:3px;}"
     },
     {
       "name": "Navigation",
@@ -292,7 +297,7 @@
       "refersTo": "nav-bar",
       "description": "Fixed night bar: caps links with a lilac current underline, ghost Donate, purple Sponsor us.",
       "html": "<header class=\"ds-nav\"><strong class=\"ds-nav-logo\">UW SOLAR</strong><nav class=\"ds-nav-links\"><a href=\"#\" aria-current=\"page\">About</a><a href=\"#\">Cars</a><a href=\"#\">Team</a><a href=\"#\">Sponsors</a></nav><div class=\"ds-nav-actions\"><a class=\"ds-nav-ghost\" href=\"#\">Donate</a><a class=\"ds-nav-cta\" href=\"#\">Sponsor us</a></div></header>",
-      "css": ".ds-nav{display:flex;align-items:center;justify-content:space-between;gap:24px;height:80px;padding:0 48px;background:rgb(11 11 14/0.95);border-bottom:1px solid rgb(255 255 255/0.1);color:#fff;} .ds-nav-logo{font-family:var(--font-archivo), Archivo, ui-sans-serif, system-ui, sans-serif;font-stretch:125%;font-weight:850;font-size:1.125rem;} .ds-nav-links{display:flex;gap:4px;} .ds-nav-links a,.ds-nav-ghost,.ds-nav-cta{font-family:var(--font-archivo), Archivo, ui-sans-serif, system-ui, sans-serif;font-stretch:112%;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;font-size:0.8125rem;text-decoration:none;} .ds-nav-links a{position:relative;padding:12px 16px;color:rgb(255 255 255/0.7);transition:color 200ms;} .ds-nav-links a:hover,.ds-nav-links a[aria-current]{color:#fff;} .ds-nav-links a::after{content:'';position:absolute;left:16px;right:16px;bottom:6px;height:2px;background:#b9a3e3;transform:scaleX(0);transform-origin:left;transition:transform 300ms;} .ds-nav-links a[aria-current]::after{transform:scaleX(1);} .ds-nav-links a:focus-visible,.ds-nav-actions a:focus-visible{outline:2px solid #b9a3e3;outline-offset:3px;} .ds-nav-actions{display:flex;gap:8px;} .ds-nav-ghost,.ds-nav-cta{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;color:#fff;transition:background-color 200ms,color 200ms;} .ds-nav-ghost{border:1px solid rgb(255 255 255/0.4);} .ds-nav-ghost:hover{background:#fff;color:#111114;} .ds-nav-cta{background:#4b2e83;} .ds-nav-cta:hover{background:#32006e;}"
+      "css": ".ds-nav{display:flex;align-items:center;justify-content:space-between;gap:24px;height:80px;padding:0 48px;background:rgb(11 11 14/0.95);border-bottom:1px solid rgb(255 255 255/0.1);color:#fff;} .ds-nav-logo{font-family:var(--font-archivo), Archivo, ui-sans-serif, system-ui, sans-serif;font-stretch:125%;font-weight:850;font-size:1.125rem;} .ds-nav-links{display:flex;gap:4px;} .ds-nav-links a,.ds-nav-ghost,.ds-nav-cta{font-family:var(--font-archivo), Archivo, ui-sans-serif, system-ui, sans-serif;font-stretch:112%;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;font-size:0.8125rem;text-decoration:none;} .ds-nav-links a{position:relative;padding:12px 16px;color:rgb(255 255 255/0.85);transition:color 200ms;} .ds-nav-links a:hover,.ds-nav-links a[aria-current]{color:#fff;} .ds-nav-links a::after{content:'';position:absolute;left:16px;right:16px;bottom:6px;height:2px;background:#b9a3e3;transform:scaleX(0);transform-origin:left;transition:transform 300ms;} .ds-nav-links a[aria-current]::after{transform:scaleX(1);} .ds-nav-links a:focus-visible,.ds-nav-actions a:focus-visible{outline:2px solid #b9a3e3;outline-offset:3px;} .ds-nav-actions{display:flex;gap:8px;} .ds-nav-ghost,.ds-nav-cta{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;color:#fff;transition:background-color 200ms,color 200ms;} .ds-nav-ghost{border:1px solid rgb(255 255 255/0.4);} .ds-nav-ghost:hover{background:#fff;color:#111114;} .ds-nav-cta{background:#4b2e83;} .ds-nav-cta:hover{background:#32006e;}"
     },
     {
       "name": "Stat Band",
@@ -349,6 +354,11 @@
         "section": "typography"
       },
       {
+        "name": "The Fit the Column Rule",
+        "body": "At 125% width a single word like \"SPECIFICATION\" or \"2,589.5\" is wide, and it cannot break. Every display word must fit its column at every width from 320px up: size it by the column (a lower clamp minimum, a smaller step at a breakpoint, or a wider column), and let multi-word figures wrap. Never force display type onto one line with `nowrap`.",
+        "section": "typography"
+      },
+      {
         "name": "The Same Frame Rule",
         "body": "Nav, headers, sections and footer all start from the same container edge. Full-bleed is reserved for photographs and grounds, never for text.",
         "section": "layout"
@@ -362,6 +372,11 @@
         "name": "The Rules Not Cards Rule",
         "body": "Grouped content is a ruled list, never a bordered or filled card. If a group needs a frame, it gets a 2px ink top rule and nothing else.",
         "section": "shapes"
+      },
+      {
+        "name": "The Next Step Rule",
+        "body": "A link that moves a visitor along the main journey (\"About the race\", \"Our story\", \"Meet Sakura\", \"About us\") is a secondary button, not an arrow link. Arrow links are for side paths (\"Full specifications\", \"Give to the team\", \"Apply\"). Body links use a 1px underline at 40% of the text colour, solid on hover.",
+        "section": "components"
       }
     ],
     "dos": [
@@ -371,17 +386,19 @@
       "Do head every list, table and stat group with a 2px ink rule and divide rows with 1px line rules.",
       "Do open every page on a night header and close it on its own call-to-action band before the footer.",
       "Do let verified figures count up once on entry, and keep clock times still.",
-      "Do keep every motion once-only and fully disabled under reduced motion."
+      "Do keep every motion once-only and fully disabled under reduced motion.",
+      "Do check every display word at 320, 375, 768 and 1024px; it fits its column or it gets a smaller step."
     ],
     "donts": [
-      "Don't fade content in on scroll. Section reveals only ease 14px into place over 0.7s; content is fully visible from the first frame.",
+      "Don't fade content in on scroll. Section reveals only ease 14px into place over 0.7s with a CSS transition, offset before they enter view so they settle rather than jump; content is fully visible from the first frame.",
       "Don't place a small uppercase label above a heading; labels name data, they do not introduce sections.",
       "Don't round corners, add box shadows, or wrap content in cards.",
       "Don't set purple text on a night ground.",
       "Don't add a second typeface, a monospace telemetry face, or condensed caps.",
+      "Don't set display type `nowrap` or let it run past its column into a neighbour.",
       "Don't style photographs as Polaroids, tilt them, or give them drop shadows; overlap uses the white matte.",
       "Don't use a novel icon where a standard one exists (menu, close, chevron).",
-      "Don't introduce new colour tokens or reach for the legacy aliases (paper, surface, mist, charcoal, cream, accent); they exist only for the gallery lightbox and the lab racing grid."
+      "Don't introduce new colour tokens or reach for the legacy `cream` alias and `.eyebrow` class; they exist only for the gallery lightbox."
     ]
   }
 }

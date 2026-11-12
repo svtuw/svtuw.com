@@ -174,9 +174,9 @@ A near-monochrome night-and-white system with one saturated team colour and its 
 **Character:** A single grotesque stretched across its width axis. At 125% and weight 850 in capitals it reads as livery lettering and timing-board figures; at normal width it is plain, legible reading text. The hierarchy is width and weight, never a second family.
 
 ### Hierarchy
-- **Display** (850, 125% width, uppercase, clamp(3rem, 7vw, 6.75rem), line-height 0.86): the page title in every night header. The home hero runs larger, clamp(3.5rem, 8.4vw, 8rem) at 0.84.
+- **Display** (850, 125% width, uppercase, clamp(3rem, 7vw, 6.75rem), line-height 0.86): the page title in every night header. The home hero runs larger, clamp(1.875rem, 9.2vw, 7.5rem) at 0.86, sized so "WASHINGTON" always fits its column.
 - **Headline** (850, 125% width, uppercase, clamp(2rem, 5vw, 4.25rem), line-height 0.92): section headings via SectionHeading; a medium step runs clamp(1.75rem, 3.4vw, 2.75rem). Balanced wrap.
-- **Title** (850, 125% width, uppercase, roughly 1.5 to 2.25rem): sub-headings inside a section, group headings above spec lists, and big stat figures (always tabular numerals).
+- **Title** (850, 125% width, uppercase, roughly 1.5 to 2.25rem): sub-headings inside a section, group headings above spec lists, and big stat figures (always tabular numerals). Stat figures scale with their cell: about 7.5vw on phones (from 1.5rem) and about 3.6vw from 1024px, capped at 3.75rem.
 - **Body** (400, 100% width, 1.125rem, line-height 1.625): ledes and paragraphs, held to 44 to 62ch. Pretty wrap. Ink at 70 to 75% on white, white at 72 to 85% on night.
 - **UI caps** (700, 112% width, 0.8125rem, 0.06em tracking, uppercase): buttons, arrow links and nav links. Nothing else.
 - **Label** (600, 112% width, 0.75rem, 0.08em tracking, uppercase): data labels only: a stat's dt, a table caption, a footer column heading, a person's role.
@@ -188,6 +188,8 @@ A near-monochrome night-and-white system with one saturated team colour and its 
 
 **The Tabular Figures Rule.** Every number set in display type uses tabular numerals so counting figures do not jitter.
 
+**The Fit the Column Rule.** At 125% width a single word like "SPECIFICATION" or "2,589.5" is wide, and it cannot break. Every display word must fit its column at every width from 320px up: size it by the column (a lower clamp minimum, a smaller step at a breakpoint, or a wider column), and let multi-word figures wrap. Never force display type onto one line with `nowrap`.
+
 ## Layout
 
 Content lives in a 1440px container (max-width 90rem) with gutters of 16px on phones, 32px from 640px, and 48px from 1024px. The nav, every header, and the footer share that frame so left edges align down the page. Desktop compositions use a 12-column grid: header titles take 7 columns with the subtitle in 5; stat bands put their group heading in 2 columns and figures in 10.
@@ -196,13 +198,13 @@ Vertical rhythm is section-based: standard sections run 96px top and bottom, ris
 
 Page skeleton: every page opens on a night PageHeader (title low and left, optional full-bleed photograph, at least min(78svh, 780px) tall with a photo) or, on home, the full-viewport Hero with a white four-figure stats band pinned to its foot. Night and light sections then alternate, and every page ends on its own call-to-action band (purple, night, or snow) before the night footer.
 
-Responsive behaviour is column collapse, not re-composition: 12-column splits stack below 1024px, stat grids drop to two columns, button pairs stack vertically below 640px, and the nav swaps its link row for a full-height menu below 1024px. Headers pad their top (144 to 176px) to clear the fixed nav.
+Responsive behaviour is column collapse, not re-composition: 12-column splits stack below 1024px (including ruled rows that put a display heading beside body copy, such as the Sponsors ways to help and the Apply subteams; a heading in a 4-column slot needs the medium step or a 5-column slot), stat grids drop to two columns, button pairs stack vertically below 640px, and the nav swaps its link row for a full-height menu below 1024px. Headers pad their top (144 to 176px) to clear the fixed nav.
 
 **The Same Frame Rule.** Nav, headers, sections and footer all start from the same container edge. Full-bleed is reserved for photographs and grounds, never for text.
 
 ## Elevation & Depth
 
-The system is flat. There are no box shadows anywhere in the redesign. Depth is only photographic: header photos sit under night scrims (bottom-up on inner headers, left-to-right on the hero), and closing bands may carry a photograph at 12 to 40% opacity, greyscale or luminosity-blended, under the ground colour. The fixed nav is transparent with a soft night fade over headers, then turns solid night at 95% with a background blur once the page scrolls past 24px; the blur is a legibility device, not elevation.
+The system is flat. There are no box shadows anywhere in the redesign. Depth is only photographic: header photos sit under night scrims (bottom-up on inner headers, left-to-right on the hero), and closing bands may carry a photograph at 12 to 40% opacity, greyscale or luminosity-blended, under the ground colour. The fixed nav is transparent over headers with a night fade behind it (90% at the top, 60% at mid-bar, clear at its foot), strong enough that its links hold 4.5:1 over a bright sky, then turns solid night at 95% with a background blur once the page scrolls past 24px; the fade and blur are legibility devices, not elevation.
 
 **The Flat Ground Rule.** Surfaces never lift. Separation comes from a change of ground or a rule, never from a shadow.
 
@@ -232,16 +234,16 @@ The secondary action: UI caps at 15px (0.9375rem, never smaller than the body co
 The site's card replacement. A definition list or table headed by a 2px ink rule, rows of label and value separated by 1px line rules with 14px vertical padding, label in ink at 65%, value semibold and tabular, right-aligned.
 
 ### Stat Band
-Verified figures as a definition list: the figure in display type with tabular numerals, the label below it in the label style. On white (under the hero) cells are divided by line rules; on night, by white at 10 to 15%. Figures count up once, over 1.6s with an exponential ease-out, when 60% visible. Clock times and figures under 2 hold still, and the source string's decimals and separators are preserved.
+Verified figures as a definition list: the figure in display type with tabular numerals, the label below it in the label style. On white (under the hero) cells are divided by line rules; on night, by white at 10 to 15%. Figures count up once, over 1.6s with an exponential ease-out, when 60% visible. Clock times and figures under 2 hold still, and the source string's decimals and separators are preserved. A figure with a unit ("386 cells") may wrap onto two lines in a narrow cell; it never overflows into its neighbour.
 
 ### Navigation
-Fixed, 64px tall on phones and 80px from 640px, white logo left. Desktop links are UI caps at 70% white, full white on hover and when current, with a 2px lilac underline that scales in from the left for the current page. Right side: "Join the team" as plain caps (from 1280px), "Donate" as a ghost-dark outline, "Sponsor us" as a purple fill. Below 1024px a standard three-bar menu button (the outer bars rotate into an X when open; never a sun or other novel glyph that could read as a theme toggle) opens a full-height night sheet of display-type links on line rules, the current one in lilac, with outline buttons below.
+Fixed, 64px tall on phones and 80px from 640px, white logo left. Desktop links are UI caps at 85% white, full white on hover and when current, with a 2px lilac underline that scales in from the left for the current page. Right side: "Join the team" as plain caps (from 1280px), "Donate" as a ghost-dark outline, "Sponsor us" as a purple fill. Below 1024px a standard three-bar menu button (the outer bars rotate into an X when open; never a sun or other novel glyph that could read as a theme toggle) opens a full-height night sheet of display-type links on line rules, the current one in lilac, with outline buttons below. While the sheet is open the page behind it is inert (out of the tab order and the accessibility tree), and Escape closes it and returns focus to the menu button.
 
 ### Page Header
 Night ground, optional full-bleed photograph that settles from scale 1.07 to 1 over 2.4s on load, under a scrim confined to the lower band where the type sits (night at 90% at the bottom, 68% at 30% height, clear by 60%) so the top of the photograph stays at full brightness, title set low and left in display type, subtitle and actions in the right five columns. Title and subtitle rise 18px into place over 0.9s, staggered by 120ms.
 
 ### Photo Tile
-The only image-led container: a square-cornered 4:5 photograph on night, a bottom-up night scrim, a short 2px lilac bar over a display-type title. On hover or focus the photo scales to 1.05 over 500ms, the bar grows from 24 to 48px, and a one-line description opens. It is a photograph with a caption, not a card: no border, no fill, no shadow.
+The only image-led container: a square-cornered 4:5 photograph on night, a bottom-up night scrim, a short 2px lilac bar over a display-type title. On mouse hover or keyboard focus the photo scales to 1.05 over 500ms, the bar grows from 24 to 48px, and a one-line description opens; a tap or Enter toggles it, and a mouse click never closes a tile its hover opened. In the four-across row the title steps down to 18px between 1024 and 1280px so words like "ENGINEERING" fit. It is a photograph with a caption, not a card: no border, no fill, no shadow.
 
 ### Timeline
 Entries hang from one 2px ink rule with a 12px square marker on it: outlined in ink for past years, filled purple for the latest. Years are set in purple display type.
@@ -259,7 +261,7 @@ The full specification is one column of native `<details>` groups beside the sec
 Two photographs that tell a then-and-now story (Sockeye 2025, Sakura 2026) are offset diagonally and overlap: the earlier one set back at top left, the later one in front at bottom right inside a 6px white matte (10px from 640px). The matte separates them, never a shadow. Each carries a label caption with a 24px rule: year, then name, with the achievement shown from 640px.
 
 ### Route Bar
-The season as one bar split by stage, each segment's width proportional to its official miles, shaded from Spirit Purple to lilac. Minneapolis and Amarillo in display type at the ends, the total official miles between. Under each stage: stage number, miles, and "To <stage-end city>". No placings, deductions or dates.
+The season as one bar split by stage, each segment's width proportional to its official miles, shaded from Spirit Purple to lilac in even steps mixed from those two tokens (no separate hex values). Minneapolis and Amarillo in display type at the ends, the total official miles between. Under each stage: stage number, miles, and "To <stage-end city>". No placings, deductions or dates.
 
 ### Race Steps
 How the race works, as numbered ruled rows on night: a large count (teams that got through) with its label, beside the step title (lilac number) and a short explanation. Steps: pass tech (scrutineering), qualify on the track, finish the race. Lives on About under "About the race"; Home links to it from the results section.
@@ -284,13 +286,15 @@ CAD wireframes ship as light line art (near-white with a faint lilac, on transpa
 - **Do** open every page on a night header and close it on its own call-to-action band before the footer.
 - **Do** let verified figures count up once on entry, and keep clock times still.
 - **Do** keep every motion once-only and fully disabled under reduced motion.
-- **Don't** fade content in on scroll. Section reveals only ease 14px into place over 0.7s; content is fully visible from the first frame.
+- **Do** check every display word at 320, 375, 768 and 1024px; it fits its column or it gets a smaller step.
 
 ### Don't:
+- **Don't** fade content in on scroll. Section reveals only ease 14px into place over 0.7s with a CSS transition, offset before they enter view so they settle rather than jump; content is fully visible from the first frame.
 - **Don't** place a small uppercase label above a heading; labels name data, they do not introduce sections.
 - **Don't** round corners, add box shadows, or wrap content in cards.
 - **Don't** set purple text on a night ground.
 - **Don't** add a second typeface, a monospace telemetry face, or condensed caps.
+- **Don't** set display type `nowrap` or let it run past its column into a neighbour.
 - **Don't** style photographs as Polaroids, tilt them, or give them drop shadows; overlap uses the white matte.
 - **Don't** use a novel icon where a standard one exists (menu, close, chevron).
 - **Don't** introduce new colour tokens or reach for the legacy `cream` alias and `.eyebrow` class; they exist only for the gallery lightbox.
