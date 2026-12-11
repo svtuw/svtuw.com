@@ -4,7 +4,7 @@ import Reveal from "@/components/ScrollReveal";
 import SubTeamPanels from "@/components/SubTeamPanels";
 import PhotoGallery from "@/components/PhotoGallery";
 import SpotlightCard from "@/components/SpotlightCard";
-import { ButtonLink, Container, SectionHeading } from "@/components/ui";
+import { ArrowLink, ButtonLink, Container, SectionHeading } from "@/components/ui";
 import { alumniEmployers, joining, leadership, spotlightCards, subTeams } from "@/lib/data";
 import { galleryPhotos } from "@/lib/gallery";
 import { photos } from "@/lib/photos";
@@ -120,7 +120,12 @@ export default function TeamPage() {
       <section className="bg-snow py-24 sm:py-32">
         <Container>
           <Reveal>
-            <SectionHeading title="The 2026 season in photos" />
+            <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+              <SectionHeading title="The 2026 season in photos" />
+              <ArrowLink href="/slideshow" className="shrink-0">
+                Play slideshow
+              </ArrowLink>
+            </div>
           </Reveal>
           <Reveal className="mt-14">
             <PhotoGallery photos={galleryPhotos} />
